@@ -11,8 +11,9 @@
   TEMPLATE SLIDE INTERAKTIF GABUNGAN (satu file, tanpa server, bisa offline)
   Cara pakai : klik ganda file ini di Chrome/Edge.
   Cara edit  : buka dengan Notepad/VS Code, ubah bagian "EDIT KONTEN" (CONFIG, SLIDES, BANK). Mesin di bawahnya tidak perlu diubah.
-  Tipe slide : neraca (PLSV), judul, materi, pemantik, simulasi, flipcard, konsep, langkah, urutkan, benar-salah,
-               pasangkan, kuis, latihan, tinjau, diskusi, refleksi, rekap
+  Tipe slide : judul, materi, cek, cerita, jembatan, simulasi, neraca (PLSV), kartesius dan lkpd (translasi), flipcard, konsep, langkah,
+               urutkan, benar-salah, pasangkan, variasi, jalur, cara, kuis, latihan, tinjau, diskusi, refleksi, rekap
+  Tahap      : n = Buka | Niteni | Nirokke | Nambahi | Tutup, p = pertemuan ke-. Waktu 0 = slide tambahan.
   Pintasan   : → Spasi PgDn = lanjut | ← PgUp = kembali | M daftar slide | G panel guru | R pilih siswa acak | J mulai/jeda jam pelajaran | T tema | F layar penuh
   Font: memakai font sistem (tanpa unduhan), jadi 100% offline.
   Waktu      : atur CONFIG.jp dan CONFIG.menitJP; jumlah "waktu" semua slide harus sama dengan totalnya (dicek di Panel guru > Rencana waktu).
@@ -149,12 +150,59 @@ svg.bk text{font-size:14px}svg.bk .nm{font-size:17px}
 .riw{margin:0;padding:0;list-style:none;display:grid;gap:.15em}.riw li{display:grid;grid-template-columns:1fr auto 1fr;gap:.5em;font:700 1.15em var(--fd);font-variant-numeric:tabular-nums}.riw li>:first-child{text-align:right}
 .papan-p{display:grid;grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr) auto;gap:.5em .7em;align-content:center;align-items:center;flex:1;font:800 clamp(1.2em,2.6vw,2.4em)/1.25 var(--fd);font-variant-numeric:tabular-nums}
 .papan-p .ki{text-align:right}.papan-p .ka{text-align:left}.papan-p .op{font-size:.62em;color:var(--acc);background:var(--accw);border-radius:.4em;padding:.2em .6em}.papan-p .akhir{color:var(--ok)}.papan-p .cek{font-size:.62em;color:var(--ok)}
+/* ===== 3N, gelas, cerita dunia nyata, jalur, variasi ===== */
+@media screen{html,body{overflow:hidden}}#live{top:0;left:0}
+#b-rumah{text-decoration:none}
+.bar{height:auto;background:none;border-radius:0;overflow:visible;display:flex;gap:4px;padding-bottom:3px}
+.tahap{flex:1 1 0;position:relative;overflow:hidden;border:0;border-radius:6px;background:var(--line);color:var(--ink);font:600 .74em/1.55 var(--f);padding:0 .6em;text-align:left;cursor:pointer;min-width:0;white-space:nowrap}
+.tahap i{position:absolute;inset:0 auto 0 0;width:0;background:var(--acc);opacity:.28;transition:width .3s}.tahap span{position:relative}
+.tahap[aria-current=true]{background:var(--accw);box-shadow:inset 0 0 0 2px var(--acc);color:var(--acc);font-weight:800}
+.bar #mk{bottom:3px}
+/* gelas */
+.gelas{display:block;width:100%;height:100%;min-height:0}.gelas .air{transition:transform 1s cubic-bezier(.3,.9,.4,1)}.gelas .ombak{animation:ombak 2.6s linear infinite}@keyframes ombak{to{transform:translateX(-60px)}}
+/* cerita */
+.layar.adegan{padding:0;overflow:hidden}.layar.adegan>svg{display:block;border-radius:calc(var(--r) - 2px)}
+.slide[data-tipe=cerita] .gk{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr)}
+.kisah{margin:0;padding:0;list-style:none;display:grid;gap:.5em}.kisah li{font-size:1.1em;padding-left:.8em;border-left:4px solid var(--line);color:var(--soft)}.kisah li.kini{border-color:var(--gold);color:var(--ink)}
+.tanya{border:2px solid var(--gold);border-radius:var(--r);background:var(--card);padding:.7em 1em;font-size:1.12em}
+.adegan .g{transition:transform var(--t,.8s) ease-in-out,opacity .3s}.adegan .cepat{transition:none}
+.adegan .goyang{animation:goyang .5s ease-in-out infinite alternate}@keyframes goyang{to{transform:rotate(7deg)}}
+/* jembatan */
+.gk3{display:grid;gap:1em;grid-template-columns:minmax(0,1fr)}.gk3 h3{font-size:1em;padding:.1em .3em .4em;text-align:left}
+.peta{margin:0;padding:0;list-style:none;display:grid;gap:.5em}.peta li{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,.8fr);gap:.5em;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:.45em .7em}.peta b{font:800 1.3em/1.15 var(--fd);color:var(--acc)}
+.jadi{font:800 calc(var(--dasar-huruf,20px)*2)/1.2 var(--fd);display:flex;gap:.3em;justify-content:center;align-items:center;flex-wrap:wrap}.jadi i{font-style:normal;border:3px dashed var(--line);border-radius:.25em;min-width:1.2em;color:transparent}.jadi i.ada{border-color:transparent;color:var(--ink)}
+/* cek awal dan jalur */
+.kol3{display:grid;gap:.8em;grid-template-columns:repeat(3,minmax(0,1fr))}.jl{display:flex;flex-direction:column;gap:.45em;min-height:0;text-align:center;align-items:center}.jl .gl{flex:1 1 4em;min-height:4em;width:100%}
+.hitung{display:flex;gap:.4em;align-items:center;justify-content:center}.hitung output{font:800 1.5em var(--fd);min-width:1.6em;text-align:center}.hitung .btn{padding:.1em .75em}
+.slide[data-tipe=jalur] .kol3{flex:1 1 0;min-height:0}.jk{display:flex;flex-direction:column;gap:.5em;min-height:0;overflow-y:auto;scrollbar-width:thin}.jk>*{flex:none}
+.jk header{display:grid;grid-template-columns:2.6em minmax(0,1fr);gap:.7em;align-items:center}.jk header .gl{height:3.4em}.jk header b{font:800 1.35em/1.1 var(--fd)}
+.jk ol{margin:0;padding-left:1.3em;display:grid;gap:.55em}.jk li::marker{font-weight:800;color:var(--acc)}.jk small{display:block;font-size:.88em;border-left:3px solid var(--ok);background:var(--okw);padding:.25em .6em;border-radius:5px;margin-top:.25em}.jk small.pt{border-color:var(--acc);background:var(--accw)}
+.jl .soft{min-height:2.9em}.rb .chip{padding:.35em .5em;text-align:center;min-width:0}.jk header{grid-template-columns:2.6em minmax(0,1fr) auto}.jk header .aksi{flex-direction:column;gap:.25em}.jk header .btn{width:100%}
+.slide[data-tipe=langkah] .lk{padding:.3em .7em;line-height:1.36}.slide[data-tipe=langkah] .sisi{gap:.45em}.slide[data-tipe=langkah] .kol{gap:.35em}.slide[data-tipe=lkpd] .gbr svg{max-height:37vh}
+/* variasi */
+.vr{display:grid;gap:.5em;margin:0;padding:0;list-style:none}.vr li{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1.15fr);gap:1em;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:.5em 1em}.vr li:first-child{background:var(--accw)}.vr .q{font:800 1.4em/1.2 var(--fd)}.vr mark,.ubah{background:var(--gold);color:#1b2430;border-radius:.2em;padding:0 .15em}.vr .j{font-weight:600}
+/* satu soal banyak cara */
+.cara{display:flex;flex-direction:column;gap:.5em;min-height:0}.cara .isi{flex:1 1 0;min-height:0;display:flex;flex-direction:column;justify-content:center}.cara .isi>svg{flex:1 1 0;min-height:0;height:100%;width:100%}.slide .cara .papan-p{grid-template-columns:0 minmax(0,1fr) auto minmax(0,1fr) 0;font-size:calc(var(--dasar-huruf,20px)*1.3);align-content:center;padding:0}
+.slide[data-tipe=cara] .kol3{flex:1 1 0;min-height:0}.cara.tutup .isi>*,.cara.tutup .ket{visibility:hidden}
+/* buku salah */
+.kerja{margin:0;padding:0;list-style:none;display:grid;gap:.35em}.kerja button{width:100%;text-align:left;font:700 1.2em/1.3 var(--fd);background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:.35em .8em;cursor:pointer}.kerja button.benar{border-color:var(--ok);background:var(--okw)}.kerja button.salah{border-color:var(--bad);background:var(--badw)}
+.catatan{border-left:5px double var(--bad);background:var(--card);padding:.6em 1em;line-height:1.75}
+/* asal-usul tiap baris persamaan */
+.papan-p>*{white-space:nowrap}.papan-p.rapat{font-size:calc(var(--dasar-huruf,20px)*1.52)}
+.papan-p{grid-template-columns:3.4em minmax(0,1fr) auto minmax(0,1fr) 3.4em;gap:.2em .5em;align-content:start;padding:.5em .2em 0;font-size:calc(var(--dasar-huruf,20px)*1.72)}
+.papan-p .op{justify-self:center;white-space:nowrap}.papan-p .asal{font-size:.76em;font-weight:700;color:#c62828}:root[data-theme=dark] .papan-p .asal{color:#ff9d92}.papan-p .asal u{text-decoration-thickness:.12em;text-underline-offset:.14em}
+@media(min-width:901px){.slide[data-tipe=langkah] .gk{grid-template-columns:minmax(0,1.32fr) minmax(0,1fr)}.gk3{flex:1 1 0!important;min-height:0;grid-template-columns:minmax(0,1.15fr) minmax(0,.95fr) minmax(0,1.15fr);grid-template-rows:minmax(0,1fr)}.slide[data-tipe=tinjau] .gk{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:900px){@media screen{html,body{overflow:visible}}.kol3{grid-template-columns:1fr}.vr li{grid-template-columns:1fr;gap:.2em}.jl .gl{height:7em;flex:none}.tahap{padding:0 .3em;text-align:center}.slide[data-tipe=cerita] .gk{grid-template-columns:1fr}.papan-p{font-size:1.15em;grid-template-columns:3.4em minmax(0,1fr) auto minmax(0,1fr)}.papan-p .op.kn{display:none}}
+.btn.s{white-space:nowrap}.umpan.ok b::before,.umpan.no b::before{content:none}.umpan.ok>b:first-child::before{content:"✓ "}.umpan.no>b:first-child::before{content:"✗ "}
+@media(min-width:901px) and (max-width:1500px){body.kelas .tools .lbl{display:none}}
+@media(max-width:900px){.tahap{font-size:.6em}}
 </style>
 </head>
 <body>
 <noscript><p style="padding:1em">Halaman ini membutuhkan JavaScript agar slide dan latihan dapat berjalan.</p></noscript>
 <div id="app">
   <header class="top">
+    <a class="btn s" id="b-rumah" href="https://pakhazz.github.io/">← Beranda</a>
     <span class="brand" id="brand"></span>
   <div class="jam" id="jam" role="group" aria-label="Waktu pelajaran">
     <button class="btn s" id="b-jam" aria-label="Mulai atau jeda jam pelajaran (tombol J)">Mulai jam</button>
@@ -165,14 +213,14 @@ svg.bk text{font-size:14px}svg.bk .nm{font-size:17px}
   </div>
     <div class="tools">
       <div class="hud" aria-label="Poin"><span title="Poin XP">⭐ <b id="xp">0</b> XP</span><span title="Benar beruntun">🔥 <b id="str">0</b></span></div>
-      <a class="btn s" id="b-akhiri" href="#" hidden style="text-decoration:none">✓ Akhiri pertemuan</a>
+      <a class="btn s" id="b-akhiri" href="#" hidden style="text-decoration:none" aria-label="Akhiri pertemuan" title="Simpan dan akhiri pertemuan">✓ Akhiri</a>
       <button class="btn s" id="b-menu" aria-label="Daftar slide">☰<span class="lbl"> Slide</span></button>
       <button class="btn s" id="b-guru" aria-label="Panel guru">🎓<span class="lbl"> Guru</span></button>
       <button class="btn s" id="b-tema" aria-label="Ganti tema terang atau gelap">◐</button>
       <button class="btn s" id="b-penuh" aria-label="Layar penuh">⤢</button>
     </div>
   </header>
-  <div class="bar" role="progressbar" aria-label="Kemajuan menurut rencana waktu" id="pb"><i id="bar"></i><b id="mk" aria-hidden="true" hidden></b></div>
+  <div class="bar" role="group" aria-label="Tahap pelajaran" id="pb"><b id="mk" aria-hidden="true" hidden></b></div>
   <main id="stage" tabindex="-1"></main>
   <footer class="nav">
     <button class="btn o" id="b-prev" aria-label="Slide sebelumnya">←<span class="lbl"> Kembali</span></button>
@@ -220,13 +268,13 @@ svg.bk text{font-size:14px}svg.bk .nm{font-size:17px}
    Teks boleh memakai HTML sederhana: <b>, <i>, <br>, <sup>, <sub>.
    Contoh isi: Persamaan Linear Satu Variabel (Matematika, Kelas VIII).
    WAKTU: jumlah semua nilai "waktu" (menit) pada SLIDES harus sama dengan
-   CONFIG.jp x CONFIG.menitJP. Jika berbeda, jam di atas layar dan Panel guru
+   CONFIG.pertemuan x CONFIG.jp x CONFIG.menitJP. Jika berbeda, jam di atas layar dan Panel guru
    (tab Rencana waktu) memberi peringatan.
    ===================================================================== */
 const CONFIG = {
   judul: 'Persamaan Linear Satu Variabel (PLSV)', mapel: 'Matematika', kelas: 'VIII', fase: 'D',
   guru: 'Pak Hazz', sekolah: 'MTs An-Nawawi 01 Berjan', jenjang: 'smp',          // 'sd' | 'smp' | 'sma' mengubah warna dan sudut
-  jp: 2, menitJP: 40,                                            // alokasi waktu: 2 JP x 40 menit = 80 menit (umumnya SD 35, SMP 40, SMA/SMK 45; sesuaikan kebijakan sekolah)
+  id: 'plsv', singkat: 'PLSV', pertemuan: 2, jp: 2, menitJP: 35,   // 2 pertemuan x 2 JP x 35 menit = 140 menit (jam pelajaran madrasah 07.20 sampai 07.55)
   tp: { TP1: 'Memaknai variabel dan penyelesaian persamaan memakai model neraca.', TP2: 'Menyelesaikan PLSV dengan prinsip kesetaraan, lengkap dengan alasan tiap langkah.', TP3: 'Menyusun dan menyelesaikan model PLSV dari masalah sehari-hari, lalu memeriksa jawaban.' }
 };
 
@@ -269,22 +317,34 @@ function neraca(L, R, xv, o = {}) {
 }
 
 const SLIDES = [
-  { tipe: 'judul', waktu: 2, judul: CONFIG.judul,
-    pasang: w => neracaPersamaan(w, { L: { x: 2, c: 1 }, R: { x: 1, c: 4 }, x: 3, geser: true, cap: 'Ketuk satu jeruk. Apa yang terjadi?' }), sub: 'Satu kardus jeruk yang tertutup, satu neraca, dan satu pertanyaan: berapa isi kardus itu? Kita temukan sendiri aturannya.',
+  { tipe: 'judul', waktu: 2, n: 'Buka', p: 1, judul: CONFIG.judul,
+    pasang: w => { adeganPasar(w).tampil(0); $('svg', w).setAttribute('preserveAspectRatio', 'xMidYMid meet'); }, sub: 'Dua kardus jeruk yang tertutup, satu timbangan, dan satu pertanyaan: berapa isinya?',
     catatan: 'Sambut siswa (2 menit). Tekan Mulai jam di atas layar tepat saat pelajaran dimulai, sebelum salam. Tanyakan: kalau kardusnya tertutup, bagaimana cara tahu isinya tanpa membukanya? Jangan dijawab dulu, biarkan rasa penasaran tumbuh.' },
 
-  { tipe: 'materi', id: 'tujuan', waktu: 2, label: 'Tujuan', judul: 'Apa yang akan kamu capai hari ini?', penanda: 'TP',
+  { tipe: 'materi', id: 'tujuan', waktu: 2, n: 'Buka', p: 1, label: 'Tujuan', judul: 'Apa yang akan kamu capai hari ini?', penanda: 'TP',
     poin: ['Memaknai variabel dan penyelesaian persamaan memakai model neraca.', 'Menyelesaikan PLSV (bentuk ax + b = c, variabel di dua ruas, dan bentuk kurung) dengan alasan tiap langkah.', 'Menyusun dan menyelesaikan model PLSV dari cerita sehari-hari, lalu memeriksa jawabannya.'],
     catatan: 'Baca tiga tujuan, minta siswa menyebutkan kata kerjanya (memaknai, menyelesaikan, menyusun). Di akhir pelajaran siswa menilai dirinya terhadap tiga tujuan ini. Sesuaikan rumusan dengan CP/ATP sekolah; kesesuaian dengan dokumen resmi belum dicocokkan.' },
 
-  { tipe: 'pemantik', id: 'pemantik', waktu: 5, label: 'Situasi nyata', judul: 'Berapa jeruk di dalam satu kardus?', detik: 60,
-    soal: 'Neraca di toko buah seimbang. Di piringan kiri ada <b>2 kardus jeruk</b> yang isinya sama dan <b>3 jeruk lepas</b>. Di piringan kanan ada <b>11 jeruk lepas</b>. Menurutmu, berapa jeruk di dalam satu kardus? Bagaimana caramu tahu?',
-    petunjuk: ['Kalau satu kardus berisi 3 jeruk, berapa jeruk di piringan kiri? Seimbang atau belum?', 'Coba singkirkan 3 jeruk lepas dari kedua piringan. Apa yang tersisa di kiri dan di kanan?'],
-    pasang: w => neracaPersamaan(w, { L: { x: 2, c: 3 }, R: { x: 0, c: 11 }, x: 4, geser: true, cap: 'Ketuk benda untuk memindahkannya ke meja. Ketuk lagi untuk mengembalikannya.' }),
-    catatan: 'Beri 60 detik berpikir tanpa rumus, lalu diskusi dengan teman sebelah (total 5 menit). Jangan bahas jawaban sekarang; cukup kumpulkan 2 sampai 3 dugaan dan strategi (menebak, mencoba, mengurangi). Slide berikutnya menguji dugaan itu.' },
+  { tipe: 'cek', id: 'cek', waktu: 8, n: 'Buka', p: 1, label: 'Cek awal', judul: 'Seberapa isi gelasmu hari ini?', gelas: 'Gelas setiap orang tidak sama penuh, dan itu wajar. Kita lihat dulu isinya, lalu kita isi bersama.',
+    soal: 'Kerjakan tiga soal ini di buku, sendiri, 3 menit. Tidak dinilai.',
+    butir: [{ t: 'Isi titik-titik: … + 3 = 11', j: '8, karena 8 + 3 = 11' }, { t: 'Hitung 2 × 4 + 3', j: '11, kalikan dulu baru tambah' }, { t: 'Sederhanakan 5x − 2x', j: '3x, seperti 5 kardus diambil 2 kardus' }],
+    jalur: ['Mulai dari soal dasar dengan petunjuk', 'Soal inti, dua ruas dan kurung', 'Soal cerita, lalu membantu teman'],
+    catatan: 'Asesmen awal untuk diferensiasi menurut kesiapan. Siswa mengoreksi sendiri, lalu menulis nama jalurnya di buku. Hitung dengan angkat tangan dan masukkan jumlahnya; angkanya muncul lagi di slide Kerja menurut jalur (tanpa nama siswa). Jalur bukan label tetap: siswa pindah jalur begitu siap. Jika lebih dari separuh kelas hanya benar 0 atau 1, ulas dulu operasi bilangan sebelum lanjut.' },
 
-  { tipe: 'simulasi', id: 'eks1', waktu: 7, label: 'Eksplorasi 1', judul: 'Kapan neraca seimbang?',
-    soal: 'Geser isi 1 kardus lalu amati neraca. <b>Tebak dulu:</b> kapan kedua piringan sama berat? Catat minimal 3 percobaan.', minCatat: 3,
+  { tipe: 'cerita', id: 'cerita', waktu: 6, n: 'Niteni', p: 1, label: 'Dunia nyata', judul: 'Di kios jeruk', adegan: adeganPasar, detik: 60,
+    kisah: ['Pak Hazz membeli jeruk untuk para santri. Ada dua kardus yang isinya sama, dan keduanya masih tertutup.', 'Penjual menaruh kedua kardus itu di piringan kiri. Timbangan langsung turun.', 'Penjual menambahkan tiga jeruk sebagai bonus.', 'Di piringan kanan ia menaruh jeruk satu per satu, sampai timbangan rata.'],
+    tanya: '<b>Berapa jeruk di dalam satu kardus?</b> Kardusnya tidak boleh dibuka. Tulis dugaanmu dan alasannya di buku.',
+    catatan: 'Stimulus dunia nyata. Sengaja belum ada huruf x dan belum ada persamaan. Jalankan cerita satu langkah demi satu langkah, biarkan siswa berkomentar. Setelah pertanyaan muncul, beri 60 detik berpikir sendiri, lalu bandingkan dengan teman sebelah. Kumpulkan dugaan tanpa menyatakan benar atau salah.' },
+
+  { tipe: 'jembatan', id: 'jembatan', waktu: 6, n: 'Niteni', p: 1, label: 'Dari nyata ke model', judul: 'Bagaimana cerita itu ditulis dengan matematika?',
+    adegan: w => { adeganPasar(w).tampil(3); }, soal: 'Sebutkan bendanya, lalu ganti dengan lambang.',
+    peta: [['2 kardus tertutup, isinya sama', '2x'], ['3 jeruk lepas ditambahkan', '+ 3'], ['Timbangan rata', '='], ['11 jeruk di kanan', '11']],
+    model: (w, k) => { w.innerHTML = `<p class="jadi">${['2x', '+ 3', '=', '11'].map((t, i) => `<i class="${i < k ? 'ada' : ''}">${t}</i>`).join('')}</p><div class="svg"></div>`; if (k === 4) papanNeraca($('.svg', w), { L: { x: 2, c: 3 }, R: { x: 0, c: 11 }, x: 4 }); },
+    anggap: 'kardus kosong tidak punya berat, dan semua jeruk sama berat.',
+    catatan: 'Jembatan dari dunia nyata ke model. Sebelum tiap baris dibuka, tanyakan: benda ini kita ganti dengan apa? Tekankan bahwa x adalah banyak jeruk di dalam satu kardus, bukan kardusnya. Bahas anggapannya: di dunia nyata kardus punya berat, model matematika menyederhanakan.' },
+
+  { tipe: 'simulasi', id: 'eks1', waktu: 8, n: 'Niteni', p: 1, label: 'Eksplorasi 1', judul: 'Kapan neraca seimbang?',
+    soal: 'Uji dugaanmu di kios tadi. Geser isi 1 kardus, amati neracanya, dan catat minimal 3 percobaan. <b>Kapan kedua piringan sama berat?</b>', minCatat: 3,
     slider: [{ k: 'x', label: 'Isi 1 kardus (x)', min: 1, max: 8, val: 2 }],
     hasil: v => { const kiri = 2 * v.x + 3; return [['Neraca', kiri === 11 ? '✓ Seimbang' : kiri < 11 ? 'Miring ke kanan (kiri ringan)' : 'Miring ke kiri (kiri berat)']]; },
     kolom: ['x', 'Kiri: 2x + 3', 'Kanan', 'Neraca'], baris: v => { const kiri = 2 * v.x + 3; return [v.x, kiri, 11, kiri === 11 ? 'Seimbang' : kiri < 11 ? 'Kiri ringan' : 'Kiri berat']; },
@@ -292,7 +352,7 @@ const SLIDES = [
     temuan: 'Neraca hanya seimbang saat satu kardus berisi 4 jeruk. Nilai x yang membuat kedua ruas sama itulah penyelesaian persamaan 2x + 3 = 11.',
     catatan: 'Inti: siswa menemukan sendiri arti penyelesaian. Minta menebak sebelum menggeser. Pancing: adakah nilai x lain yang juga membuat seimbang? Mengapa kamu yakin hanya satu? Jika siswa sudah menemukan x = 4 sebelum 3 data, minta mereka mencatat data lain sebagai bukti.' },
 
-  { tipe: 'flipcard', id: 'istilah', waktu: 3, label: 'Istilah', judul: 'Kenali istilahnya',
+  { tipe: 'flipcard', id: 'istilah', waktu: 4, n: 'Niteni', p: 1, label: 'Istilah', judul: 'Kenali istilahnya',
     kartu: [{ d: 'Variabel', b: 'Huruf (misalnya x) yang mewakili bilangan yang belum diketahui. Di neraca: isi satu kardus.' },
             { d: 'Koefisien', b: 'Angka di depan variabel. Pada 3x, koefisiennya 3 (ada 3 kardus).' },
             { d: 'Konstanta', b: 'Suku tanpa variabel. Pada 3x + 5, konstantanya 5 (jeruk lepas).' },
@@ -301,76 +361,95 @@ const SLIDES = [
             { d: 'Persamaan setara', b: 'Persamaan yang penyelesaiannya sama, misalnya 2x + 3 = 11 dan 2x = 8.' }],
     catatan: 'Minta siswa menebak arti tiap istilah dari gambar neraca sebelum kartu dibuka. Hubungkan setiap istilah dengan benda di neraca.' },
 
-  { tipe: 'neraca', id: 'eks2', waktu: 9, label: 'Eksplorasi 2', judul: 'Apa yang boleh dilakukan pada neraca?', minCatat: 3,
+  { tipe: 'neraca', id: 'eks2', waktu: 10, n: 'Niteni', p: 1, label: 'Eksplorasi 2', judul: 'Apa yang boleh dilakukan pada neraca?', minCatat: 3,
     awal: { L: { x: 3, c: 5 }, R: { x: 1, c: 15 }, x: 5 },
     soal: 'Sisakan <b>satu kardus</b> sendirian di satu piringan dan jeruk saja di piringan lain, tetapi neraca harus tetap <b>seimbang</b>. Ketuk atau seret benda ke meja.',
     temuan: 'Selama jumlah yang diambil sama di kedua piringan, neraca tetap seimbang dan nilai x tidak berubah (akhirnya 2 kardus = 10 jeruk, jadi x = 5). Begitu satu piringan saja yang diubah, neraca miring dan persamaannya tidak lagi setara.',
     catatan: 'Prinsip kesetaraan ditemukan lewat manipulasi. Variasi: bentuk berbeda dari Eksplorasi 1, tetapi aturan neracanya sama. Minta satu siswa maju memindahkan benda; sesekali biarkan ia mengambil dari satu piringan saja supaya kelas melihat neraca miring. Daftar persamaan setara tertulis otomatis. Tombol Soal baru membuat neraca lain. Tanyakan: apa yang akan terjadi pada x yang kita cari jika kita curang?' },
 
-  { tipe: 'konsep', id: 'konsep', waktu: 5, label: 'Konsep', judul: 'Bagaimana aturan menyelesaikan PLSV?',
+  { tipe: 'konsep', id: 'konsep', waktu: 6, n: 'Niteni', p: 1, label: 'Konsep', judul: 'Bagaimana aturan menyelesaikan PLSV?',
     tab: [{ n: 'Definisi', h: '<p class="lead">Persamaan linear satu variabel (PLSV) adalah kalimat dengan tanda <b>=</b> yang memuat <b>satu variabel</b> berpangkat satu.</p><p class="formula">ax + b = c</p><p>dengan <b>a ≠ 0</b>. Variabel boleh ada di kedua ruas, yaitu <b>ax + b = cx + d</b> (asal a ≠ c). <b>Penyelesaian</b> adalah nilai x yang membuat kedua ruas sama.</p><p class="soft">Di neraca: a = banyak kardus, b = jeruk lepas, tanda = berarti seimbang.</p>' },
           { n: 'Prinsip kesetaraan', h: '<p class="lead">Neraca tetap seimbang jika kedua piringan diubah dengan cara yang sama.</p><p class="formula">A = B &nbsp;⇒&nbsp; A ± k = B ± k</p><p>Kedua ruas boleh <b>ditambah</b> atau <b>dikurangi</b> bilangan yang sama. Kedua ruas juga boleh <b>dikali</b> atau <b>dibagi</b> bilangan yang sama, <b>asal bukan nol</b>. Hasilnya persamaan setara, penyelesaiannya tidak berubah.</p>' },
-          { n: 'Langkah baku', h: '<ol><li>Buka kurung bila ada.</li><li>Kumpulkan suku x di satu ruas (ambil kardus yang sama dari kedua ruas).</li><li>Kumpulkan angka di ruas lainnya.</li><li>Bagi kedua ruas dengan koefisien x.</li><li>Periksa: masukkan hasil ke persamaan awal.</li></ol><p class="soft">Contoh: 3x + 5 = x + 15 → 2x + 5 = 15 → 2x = 10 → x = 5.</p>' },
+          { n: 'Langkah baku', h: '<ol><li>Buka kurung bila ada.</li><li>Kumpulkan suku x di satu ruas (ambil kardus yang sama dari kedua ruas).</li><li>Kumpulkan angka di ruas lainnya.</li><li>Bagi kedua ruas dengan koefisien x.</li><li>Periksa: masukkan hasil ke persamaan awal.</li></ol><p class="soft">Di setiap langkah, tulis dulu apa yang dilakukan pada <b>kedua ruas</b>, baru hasilnya.</p>' },
           { n: 'Salah kaprah', h: '<ul><li><b>Mengubah satu ruas saja.</b> Mengurangi 3 hanya di kiri membuat neraca miring.</li><li><b>Salah tanda saat memindah angka.</b> Dari x + 7 = 15, hasilnya x = 15 − 7, bukan 15 + 7.</li><li><b>Kurung tidak dibuka penuh.</b> 2(x + 3) = 2x + 6, bukan 2x + 3.</li><li><b>Membagi sebagian suku.</b> Dari 2x + 6 = 16, tidak boleh menulis x + 6 = 8.</li><li><b>Tidak memeriksa jawaban.</b> Substitusi hanya sebentar dan menangkap sebagian besar kesalahan.</li></ul>' }],
     catatan: 'Hubungkan temuan siswa di dua eksplorasi dengan bahasa formal (5 menit). Gunakan tab Salah kaprah untuk meluruskan miskonsepsi sebelum latihan. Tegaskan mengapa pembagi tidak boleh nol.' },
 
-  { tipe: 'langkah', id: 'contoh', waktu: 6,
-    gambar: papanPersamaan([[0, '5x − 3', '2x + 9'], [2, '3x − 3', '9', '− 2x'], [3, '3x', '12', '+ 3'], [4, 'x', '4', ': 3'], [5, '5(4) − 3 = 17', '2(4) + 9 = 17', '✓']]), label: 'Contoh', judul: 'Bagaimana langkah menyelesaikan 5x − 3 = 2x + 9?',
+  { tipe: 'langkah', id: 'contoh', waktu: 10, n: 'Nirokke', p: 1,
+    gambar: papanPersamaan([[0, '5x − 3', '2x + 9'], [2, '5x <u>− 2x</u> − 3', '2x <u>− 2x</u> + 9', 'asal', '− 2x'], [2, '3x − 3', '9'], [3, '3x − 3 <u>+ 3</u>', '9 <u>+ 3</u>', 'asal', '+ 3'], [3, '3x', '12'], [4, '3x <u>: 3</u>', '12 <u>: 3</u>', 'asal', ': 3'], [4, 'x', '4'], [5, '5(4) − 3 = 17', '2(4) + 9 = 17', '✓']], 'Salin juga baris merah. Baris itu menunjukkan asal-usul baris di bawahnya.'), label: 'Contoh', judul: 'Bagaimana langkah menyelesaikan 5x − 3 = 2x + 9?',
     soal: 'Selesaikan <b>5x − 3 = 2x + 9</b> dan tulis alasan tiap langkah. Perhatikan: ada tanda negatif di ruas kiri.',
-    langkah: [['Kenali bentuk dan tujuan', 'Kardus x ada di kedua ruas dan ada −3 di kiri. Kumpulkan x dulu.'], ['Kurangi 2x di kedua ruas: 3x − 3 = 9', 'Ruas kanan: 2x − 2x = 0, tersisa 9.'], ['Tambah 3 di kedua ruas: 3x = 12', 'Menambah 3 menetralkan −3 di kiri. Ruas kanan: 9 + 3 = 12.'],
-              ['Bagi kedua ruas dengan 3: x = 4', 'Tiga kardus berisi 12 jeruk, jadi satu kardus berisi 4.'], ['Periksa dengan substitusi', 'Kiri: 5(4) − 3 = 17. Kanan: 2(4) + 9 = 17. Sama, jadi x = 4 benar.']],
-    catatan: 'Sebelum membuka tiap langkah, tanyakan: menurutmu langkah berikutnya apa, dan mengapa? Langkah terakhir (periksa) sering dilewati siswa; beri penekanan. Jika waktu mepet, buka dua langkah sekaligus tetapi jangan lewati alasan.' },
+    langkah: [['Kenali bentuk dan tujuan', 'Kardus x ada di kedua ruas dan ada −3 di kiri. Kumpulkan x dulu.'], ['Kurangi 2x di kedua ruas: 3x − 3 = 9', 'Kiri: 5x − 2x = 3x. Kanan: 2x − 2x = 0, tersisa 9.'], ['Tambah 3 di kedua ruas: 3x = 12', 'Kiri: −3 + 3 = 0, tersisa 3x. Kanan: 9 + 3 = 12.'],
+              ['Bagi kedua ruas dengan 3: x = 4', 'Kiri: 3x : 3 = x. Kanan: 12 : 3 = 4.'], ['Periksa dengan substitusi', 'Kiri: 5(4) − 3 = 17. Kanan: 2(4) + 9 = 17. Sama, jadi x = 4 benar.']],
+    catatan: 'Nirokke: guru mencontohkan, siswa menirukan di buku. Baris merah adalah asal-usul langkah; minta siswa menyalinnya juga supaya catatannya bisa dibaca ulang di rumah. Sebelum membuka tiap langkah, tanyakan: menurutmu langkah berikutnya apa, dan mengapa? Langkah terakhir (periksa) sering dilewati siswa; beri penekanan. Jika waktu mepet, buka dua langkah sekaligus tetapi jangan lewati alasan.' },
 
-  { tipe: 'urutkan', id: 'urut', waktu: 4, label: 'Latihan', judul: 'Susun langkah menyelesaikan bentuk kurung',
+  { tipe: 'urutkan', id: 'urut', waktu: 5, n: 'Nirokke', p: 1, label: 'Latihan', judul: 'Susun langkah menyelesaikan bentuk kurung',
     soal: 'Selesaikan <b>2(x + 3) = x + 9</b>. Susun langkahnya. <b>Awas, ada satu langkah pengecoh.</b>',
     langkah: ['Buka kurung: 2(x + 3) = 2x + 6, sehingga 2x + 6 = x + 9.', 'Kurangi kedua ruas dengan x: x + 6 = 9.', 'Kurangi kedua ruas dengan 6: x = 3.', 'Periksa: kiri 2(3 + 3) = 12, kanan 3 + 9 = 12. Sama.'],
     pengecoh: 'Kurangi ruas kiri saja dengan x: x + 6 = x + 9.', pesanPengecoh: 'Langkah itu hanya mengubah satu ruas, sehingga neraca miring dan persamaannya tidak lagi setara. Pengurangan harus dilakukan di kedua ruas.',
     pola: 'Pola berpikirnya: buka kurung, kumpulkan x, kumpulkan angka, lalu periksa.',
     catatan: 'Beri 3 menit kerja berpasangan, 1 menit pembahasan. Tanyakan mengapa pengecoh itu menggoda (kelihatan seperti langkah yang benar).' },
 
-  { tipe: 'benar-salah', id: 'bs', waktu: 3, label: 'Kuis cepat', judul: 'Benar atau salah?',
+  { tipe: 'benar-salah', id: 'bs', waktu: 3, n: 'Nirokke', p: 1, label: 'Kuis cepat', judul: 'Benar atau salah?',
     pernyataan: [{ t: '2x + 3 = 11 dan 2x = 8 adalah persamaan yang setara.', j: true, a: 'Kedua ruas dikurangi 3, penyelesaiannya tetap x = 4.' },
                  { t: 'Pada 3x = 12, kedua ruas boleh dikali 0 supaya lebih mudah.', j: false, a: 'Dikali 0 membuat kedua ruas menjadi 0 dan informasi tentang x hilang. Yang boleh adalah dikali atau dibagi bilangan bukan nol.' },
                  { t: 'Penyelesaian 5x − 2 = 3x + 6 adalah x = 4.', j: true, a: 'Kiri: 5(4) − 2 = 18. Kanan: 3(4) + 6 = 18.' },
                  { t: 'Bentuk 2(x + 3) sama dengan 2x + 3.', j: false, a: 'Pengali 2 berlaku untuk kedua suku: 2(x + 3) = 2x + 6.' }],
     catatan: 'Siswa menjawab dulu di buku, baru ketuk jawaban. Minta satu siswa menjelaskan alasan setiap pernyataan.' },
 
-  { tipe: 'pasangkan', id: 'pasang', waktu: 3, label: 'Aktivitas', judul: 'Pasangkan persamaan dengan penyelesaiannya',
+  { tipe: 'variasi', id: 'variasi', waktu: 10, n: 'Nirokke', p: 2, label: 'Satu soal diubah-ubah', judul: 'Soalnya berubah sedikit. Jawabannya?',
+    soal: 'Setiap soal hanya diubah <b>satu bagian</b>. Tebak dulu akibatnya, baru hitung di buku.',
+    butir: [{ q: '5x − 3 = 2x + 9', u: 'Soal contoh tadi', j: 'x = 4' }, { q: '5x <mark>+</mark> 3 = 2x + 9', u: 'Tanda di depan 3 berubah', j: '3x = 6, jadi x = 2' }, { q: '5x + 3 = 2x <mark>−</mark> 9', u: 'Tanda di depan 9 berubah', j: '3x = −12, jadi x = −4' }, { q: '<mark>2x − 9</mark> = <mark>5x + 3</mark>', u: 'Kedua ruas ditukar', j: 'x = −4, sama seperti sebelumnya' }, { q: '5<mark>(</mark>x − 3<mark>)</mark> = 2x + 9', u: 'Ada tanda kurung', j: '5x − 15 = 2x + 9, jadi x = 8' }],
+    tetap: 'caranya. Kumpulkan x di satu ruas, kumpulkan angka di ruas lain, bagi, lalu periksa. Menukar kedua ruas tidak mengubah jawaban.',
+    catatan: 'Bianshi, pembelajaran dengan variasi yang lazim di kelas matematika Tiongkok (satu soal banyak perubahan). Kuncinya satu bagian saja yang berubah, sehingga siswa melihat akibatnya. Alur tiap soal: baca, tebak, hitung di buku, cek. Jangan melompati tebakan. Baris ke-3 memberi jawaban negatif: tanyakan apakah x negatif masuk akal untuk kardus jeruk.' },
+
+  { tipe: 'pasangkan', id: 'pasang', waktu: 4, n: 'Nirokke', p: 2, label: 'Aktivitas', judul: 'Pasangkan persamaan dengan penyelesaiannya',
     instruksi: 'Ketuk satu persamaan di kiri, lalu penyelesaiannya di kanan.',
     pasangan: [{ k: 'x + 9 = 20', r: 'x = 11' }, { k: '4x = 28', r: 'x = 7' }, { k: '3x − 5 = 10', r: 'x = 5' }, { k: '2(x + 1) = 18', r: 'x = 8' }],
     catatan: 'Aktivitas cepat. Dorong siswa memeriksa dengan substitusi, bukan menebak.' },
 
-  { tipe: 'kuis', id: 'kuis', waktu: 6, label: 'Kuis', judul: 'Cek pemahamanmu', jumlah: { 1: 2, 2: 2, 3: 1 },
-    catatan: 'Lima soal acak berjenjang dari bank soal. Soal salah otomatis masuk ke slide Tinjau kesalahan. Matikan kunci jawaban di Panel guru sebelum siswa mengerjakan.' },
+  { tipe: 'jalur', id: 'jalur', waktu: 15, n: 'Nirokke', p: 2, label: 'Kerja menurut jalur', judul: 'Isi gelasmu dari tempatmu sekarang', durasi: 720, banyak: [3, 3, 2],
+    soal: 'Kerjakan soal di jalurmu. <b>Tulis baris asal-usulnya</b>, seperti baris merah tadi.',
+    tugas: ['Boleh memakai petunjuk dan gambar neraca. Dua benar tanpa petunjuk? Pindah ke Menambah.', 'Tulis alasan tiap langkah. Dua benar berturut-turut? Pindah ke Berbagi.', 'Selesaikan, lalu dampingi satu teman di jalur Mengisi. Beri pertanyaan, bukan jawaban.'],
+    catatan: 'Diferensiasi proses: tujuan sama, titik mulai dan bantuannya berbeda. 12 menit kerja, 3 menit mencocokkan. Dampingi dulu kelompok Mengisi. Tombol Petunjuk dan Jawaban bekerja per jalur. Soal baru mengganti semua soal dengan angka lain.' },
 
-  { tipe: 'latihan', id: 'latihan', waktu: 10, label: 'Latihan mandiri', judul: 'Soal selalu baru',
-    levelNama: ['Satu dan dua langkah', 'Dua ruas, tanda negatif, kurung', 'Cerita dan bentuk c − ax'],
-    catatan: 'Soal dibangkitkan acak dengan angka berbeda (bukan sekadar urutan). Ini rangkaian variasi: inti konsep tetap, bentuk dan konteks berubah. Umpan balik diagnostik menunjuk kesalahan seperti lupa membagi, salah tanda, atau kurung tidak dibuka penuh. Anjurkan siswa naik level setelah 2 jawaban benar tanpa petunjuk.' },
+  { tipe: 'kuis', id: 'kuis', waktu: 8, n: 'Nirokke', p: 2, label: 'Kuis', judul: 'Cek pemahamanmu', jumlah: { 1: 2, 2: 2, 3: 1 },
+    catatan: 'Lima soal acak berjenjang dari bank soal. Soal salah otomatis masuk ke slide Buku salah. Matikan kunci jawaban di Panel guru sebelum siswa mengerjakan.' },
 
-  { tipe: 'tinjau', id: 'tinjau', waktu: 4, label: 'Tinjau kesalahan', judul: 'Belajar dari jawaban yang belum tepat',
-    catatan: 'Slide ini otomatis menampilkan soal yang salah dari kuis, benar-salah, dan latihan, lengkap dengan penyebab dan perbaikannya. Minta siswa memilih satu kesalahan, menjelaskan penyebabnya kepada teman, lalu mengerjakan ulang soal serupa di slide Latihan.' },
+  { tipe: 'tinjau', id: 'tinjau', waktu: 7, n: 'Nirokke', p: 2, label: 'Buku salah', judul: 'Di baris mana jawabannya mulai salah?',
+    kasus: { soal: 'Seorang siswa menyelesaikan 2(x + 3) = 16.', s: '2(x + 3) = 16', baris: ['2(x + 3) = 16', '2x + 3 = 16', '2x = 13', 'x = 6,5'], salah: 1, sebab: 'Angka 2 harus dikalikan dengan x <b>dan</b> dengan 3: 2(x + 3) = 2x + 6.', singkat: '3 lupa dikalikan 2', benar: '2x + 6 = 16, lalu 2x = 10, jadi x = 5' },
+    catatan: 'Cuoti ben (buku salah) adalah kebiasaan belajar siswa di Tiongkok: kesalahan dicatat beserta sebabnya, lalu dikerjakan ulang. Siswa mencari baris pertama yang salah, kemudian menulis satu kesalahannya sendiri dari kuis dengan empat baris yang sama. Slide ini juga menampilkan soal yang salah dari kuis, benar-salah, dan latihan, lengkap dengan penyebab dan perbaikannya. Minta siswa memilih satu kesalahan, menjelaskan penyebabnya kepada teman, lalu mengerjakan ulang soal serupa di slide Latihan.' },
 
-  { tipe: 'langkah', id: 'papan', waktu: 3,
-    gambar: papanPersamaan([[0, '4(x + 1)', '2x + 10'], [1, '4x + 4', '2x + 10'], [2, '2x + 4', '10', '− 2x'], [3, '2x', '6', '− 4'], [4, 'x', '3', ': 2'], [5, '4(3 + 1) = 16', '2(3) + 10 = 16', '✓']]), label: 'Ringkasan', judul: 'Papan tulis: langkah baku menyelesaikan PLSV',
+  { tipe: 'cara', id: 'cara', waktu: 7, n: 'Nambahi', p: 2, label: 'Satu soal, banyak cara', judul: 'Bisakah 3(x + 2) = 18 diselesaikan dengan cara lain?',
+    soal: 'Selesaikan dulu dengan caramu sendiri. Setelah itu bandingkan.',
+    cara: [{ n: 'buka kurung dulu', ket: 'Selalu bisa dipakai, langkahnya lebih banyak.', g: () => tulisBaris([[0, '3(x + 2)', '18'], [0, '3x + 6', '18'], [0, '3x + 6 <u>− 6</u>', '18 <u>− 6</u>', 'asal'], [0, '3x', '12'], [0, '3x <u>: 3</u>', '12 <u>: 3</u>', 'asal'], [0, 'x', '4']]) },
+           { n: 'bagi 3 dulu', ket: 'Lebih pendek, enak dipakai kalau 18 habis dibagi 3.', g: () => tulisBaris([[0, '3(x + 2)', '18'], [0, '3(x + 2) <u>: 3</u>', '18 <u>: 3</u>', 'asal'], [0, 'x + 2', '6'], [0, 'x + 2 <u>− 2</u>', '6 <u>− 2</u>', 'asal'], [0, 'x', '4']]) }],
+    banding: ['Keduanya benar.', 'Coba 3(x + 2) = 20. Cara 2 menghasilkan pecahan sejak awal, jadi Cara 1 lebih nyaman. Pilih cara setelah melihat angkanya.'],
+    catatan: 'Yi ti duo jie (satu soal banyak cara), kebiasaan di kelas matematika Tiongkok. Minta dua siswa menulis caranya di papan tulis sebelum kartu dibuka. Bandingkan: mana lebih pendek, mana lebih aman, kapan cara itu tidak nyaman dipakai.' },
+
+  { tipe: 'diskusi', id: 'tantangan', waktu: 10, n: 'Nambahi', p: 2, label: 'Tantangan', judul: 'Dari cerita ke persamaan, lalu rancang soalmu', durasi: 420, pasang: w => { w.innerHTML = neraca({ x: 4, c: 3 }, { x: 0, c: 35 }, 8, {}) + '<p class=cap>Bulatan mewakili spidol lepas.</p>'; },
+    soal: 'Pak Hazz membeli <b>4 kardus spidol</b> yang isinya sama dan <b>3 spidol lepas</b>. Seluruhnya ada <b>35 spidol</b>. Berapa isi satu kardus? <b>Lalu tambahkan karyamu sendiri.</b> Pilih satu:',
+    langkah: ['<b>Soal cerita</b> dari pasar atau pondok, lengkap dengan kuncinya.', '<b>Soal ax + b = cx + d</b> yang jawabannya x = 6.', '<b>Penjelasan</b> untuk adik kelas: mengapa kedua ruas harus diubah bersama?'],
+    jawab: 'x = 8 spidol per kardus (4(8) + 3 = 35). Contoh rancangan: 5x + 2 = 2x + 20. Saat x = 6, kiri 5(6) + 2 = 32 dan kanan 2(6) + 20 = 32. Tukarkan soalmu dengan teman dan selesaikan.',
+    catatan: 'Nambahi dan diferensiasi produk: siswa memilih bentuk karyanya, penilaiannya sama (benar, jelas, ada alasan). 7 menit bekerja, 3 menit bertukar karya. Perluasan: siswa mengubah cerita menjadi model, lalu menjadi pembuat soal. Siswa yang cepat boleh merancang soal dengan kurung.' },
+
+  { tipe: 'langkah', id: 'papan', waktu: 4, n: 'Tutup', p: 2,
+    gambar: papanPersamaan([[0, '4(x + 1)', '2x + 10'], [1, '4 × x + 4 × 1', '2x + 10', 'asal'], [1, '4x + 4', '2x + 10'], [2, '4x <u>− 2x</u> + 4', '2x <u>− 2x</u> + 10', 'asal', '− 2x'], [2, '2x + 4', '10'], [3, '2x + 4 <u>− 4</u>', '10 <u>− 4</u>', 'asal', '− 4'], [3, '2x', '6'], [4, '2x <u>: 2</u>', '6 <u>: 2</u>', 'asal', ': 2'], [4, 'x', '3'], [5, '4(3 + 1) = 16', '2(3) + 10 = 16', '✓']]), label: 'Ringkasan', judul: 'Papan tulis: langkah baku menyelesaikan PLSV',
     soal: 'Selesaikan <b>4(x + 1) = 2x + 10</b> bersama. Langkah yang sama berlaku untuk semua bentuk <b>ax + b = cx + d</b>.',
     langkah: [['1. Buka kurung', 'Jabarkan semua suku: 4(x + 1) = 4x + 4.'], ['2. Kumpulkan suku x', 'Ambil kardus yang sama dari kedua ruas sampai x tinggal di satu ruas.'], ['3. Kumpulkan angka', 'Ambil jeruk lepas yang sama dari kedua ruas.'],
               ['4. Bagi dengan koefisien x', 'Bagi kedua ruas dengan bilangan yang sama, bukan nol.'], ['5. Periksa', 'Masukkan hasil ke persamaan awal. Kedua ruas harus sama.']],
     catatan: 'Bangun ringkasan bertahap sambil bertanya: apa langkah berikutnya dan mengapa? Siswa menyalin ke buku.' },
 
-  { tipe: 'diskusi', id: 'tantangan', waktu: 4, label: 'Tantangan', judul: 'Dari cerita ke persamaan, lalu rancang soalmu', durasi: 150, pasang: w => { w.innerHTML = neraca({ x: 4, c: 3 }, { x: 0, c: 35 }, 8, {}) + '<p class=cap>Bulatan mewakili spidol lepas.</p>'; },
-    soal: 'Pak Hazz membeli <b>4 kardus spidol</b> yang isinya sama dan <b>3 spidol lepas</b>. Seluruhnya ada <b>35 spidol</b>. Berapa isi satu kardus? <b>Lalu rancang soalmu sendiri</b>: buat persamaan ax + b = cx + d yang penyelesaiannya x = 6.',
-    langkah: ['Tulis modelnya: 4x + 3 = 35.', 'Kurangi 3 di kedua ruas, lalu bagi 4. Periksa dengan memasukkan hasil ke cerita.', 'Rancang soal: pilih a = 5 dan c = 2, lalu hitung b dan d supaya kedua ruas sama saat x = 6.'],
-    jawab: 'x = 8 spidol per kardus (4(8) + 3 = 35). Contoh rancangan: 5x + 2 = 2x + 20. Saat x = 6, kiri 5(6) + 2 = 32 dan kanan 2(6) + 20 = 32. Tukarkan soalmu dengan teman dan selesaikan.',
-    catatan: 'Perluasan: siswa mengubah cerita menjadi model, lalu menjadi pembuat soal. Berikan 2,5 menit diskusi, 1,5 menit pembahasan. Siswa yang cepat boleh merancang soal dengan kurung.' },
-
-  { tipe: 'refleksi', id: 'refleksi', waktu: 3, label: 'Refleksi', judul: 'Seberapa jauh kamu sudah sampai?',
+  { tipe: 'refleksi', id: 'refleksi', waktu: 4, n: 'Tutup', p: 2, label: 'Refleksi', judul: 'Sekarang, seberapa penuh gelasmu?',
     tujuan: [{ t: 'Aku bisa menjelaskan arti variabel dan penyelesaian persamaan memakai neraca.', ulang: 'eks1' }, { t: 'Aku bisa menyelesaikan PLSV dan menjelaskan alasan tiap langkah.', ulang: 'contoh' }, { t: 'Aku bisa mengubah cerita menjadi persamaan dan menyelesaikannya.', ulang: 'tantangan' }],
     tiket: 'Jelaskan kepada temanmu: <b>mengapa jeruk yang diambil dari satu piringan harus diambil sama banyak dari piringan lain?</b>',
     contoh: 'Tanda sama dengan berarti kedua ruas bernilai sama, seperti neraca yang seimbang. Jika hanya satu sisi yang diubah, neraca miring dan kedua ruas tidak lagi sama, sehingga nilai x yang kita hitung ikut salah. Mengubah kedua ruas dengan cara yang sama menjaga kesetaraan.',
     catatan: 'Tiga menit: penilaian diri 1 menit, tiket keluar 2 menit. Siswa yang menjawab Belum paham diarahkan mengulang slide terkait, lalu dicatat untuk remedial.' },
 
-  { tipe: 'rekap', waktu: 1, label: 'Rekap', judul: 'Hasil belajarmu hari ini',
-    catatan: 'Tutup dengan menunjukkan rekap poin dan lencana. Tanyakan satu hal yang paling mengubah cara berpikir siswa hari ini.' }
+  { tipe: 'rekap', waktu: 1, n: 'Tutup', p: 2, label: 'Rekap', judul: 'Hasil belajarmu hari ini',
+    catatan: 'Tutup dengan menunjukkan rekap poin dan lencana. Tanyakan satu hal yang paling mengubah cara berpikir siswa hari ini.' },
+
+  { tipe: 'latihan', id: 'latihan', waktu: 0, n: 'Tambahan', p: 0, label: 'Latihan tambahan', judul: 'Soal selalu baru',
+    levelNama: ['Satu dan dua langkah', 'Dua ruas, tanda negatif, kurung', 'Cerita dan bentuk c − ax'],
+    catatan: 'Soal dibangkitkan acak dengan angka berbeda (bukan sekadar urutan). Ini rangkaian variasi: inti konsep tetap, bentuk dan konteks berubah. Umpan balik diagnostik menunjuk kesalahan seperti lupa membagi, salah tanda, atau kurung tidak dibuka penuh. Anjurkan siswa naik level setelah 2 jawaban benar tanpa petunjuk.' }
 ];
 
 /* BANK SOAL (dipakai Kuis, Latihan, dan Generator paket soal)
@@ -384,17 +463,17 @@ const BANK = [
     return { soal: `Selesaikan <b>x + ${b} = ${c}</b>. Nilai x adalah …`, jawab: x, satuan: '', label: 'nilai x',
       salah: [[c + b, `Kamu menjumlahkan ${c} + ${b}. Untuk menghilangkan +${b} di kiri, kedua ruas dikurangi ${b}.`], [c, `${c} adalah isi seluruh ruas kanan. Ambil ${b} jeruk lepas dari kedua ruas lebih dulu.`]],
       petunjuk: [`Bayangkan neraca: 1 kardus dan ${b} jeruk lepas di kiri, ${c} jeruk di kanan.`, `Ambil ${b} jeruk dari kedua piringan.`],
-      langkah: [`x + ${b} = ${c}`, `Kurangi ${b} di kedua ruas: x = ${c} − ${b}`, `x = ${x}`, `Periksa: ${x} + ${b} = ${c}`] }; } },
+      langkah: [`x + ${b} = ${c}`, `x + ${b} − ${b} = ${c} − ${b}`, `x = ${x}`, `Periksa: ${x} + ${b} = ${c}`] }; } },
   { id: 'L1-G2', level: 1, tp: 'TP2', kognitif: 'C3', tipe: 'gen', indikator: 'Menyelesaikan ax = c', gen() { const a = R(2, 9), x = R(2, 12), c = a * x;
     return { soal: `Selesaikan <b>${a}x = ${c}</b>. Nilai x adalah …`, jawab: x, satuan: '', label: 'nilai x',
       salah: [[c - a, `Kamu mengurangi ${a}. Pada ${a}x, ${a} adalah pengali, jadi kedua ruas dibagi ${a}.`], [c * a, `Kamu mengalikan dengan ${a}. Lawan dari kali adalah bagi.`]],
       petunjuk: [`${a}x berarti ${a} kardus berisi ${c} jeruk.`, `Bagi kedua ruas dengan ${a}.`],
-      langkah: [`${a}x = ${c}`, `Bagi kedua ruas dengan ${a}: x = ${c} ÷ ${a}`, `x = ${x}`, `Periksa: ${a} × ${x} = ${c}`] }; } },
+      langkah: [`${a}x = ${c}`, `${a}x : ${a} = ${c} : ${a}`, `x = ${x}`, `Periksa: ${a} × ${x} = ${c}`] }; } },
   { id: 'L1-G3', level: 1, tp: 'TP2', kognitif: 'C3', tipe: 'gen', indikator: 'Menyelesaikan ax + b = c', gen() { const a = R(2, 6), x = R(2, 12), b = R(1, 15), c = a * x + b;
     return { soal: `Selesaikan <b>${a}x + ${b} = ${c}</b>. Nilai x adalah …`, jawab: x, satuan: '', label: 'nilai x',
       salah: [[c - b, `Langkah pertamamu benar (${a}x = ${c - b}), tetapi itu isi ${a} kardus. Bagi dengan ${a}.`], [(c + b) / a, `Kamu menambah ${b}. Untuk menghilangkan +${b}, kedua ruas dikurangi ${b}.`], [c / a - b, `Kamu membagi ${c} dengan ${a} sebelum mengurangi ${b}. Kurangi ${b} dulu, baru bagi seluruh ruas.`]],
       petunjuk: [`Ambil ${b} jeruk lepas dari kedua piringan.`, `Setelah itu tersisa ${a} kardus. Bagi kedua ruas dengan ${a}.`],
-      langkah: [`${a}x + ${b} = ${c}`, `Kurangi ${b}: ${a}x = ${c} − ${b} = ${c - b}`, `Bagi ${a}: x = ${c - b} ÷ ${a} = ${x}`, `Periksa: ${a}(${x}) + ${b} = ${c}`] }; } },
+      langkah: [`${a}x + ${b} = ${c}`, `${a}x + ${b} − ${b} = ${c} − ${b}`, `${a}x = ${c - b}`, `${a}x : ${a} = ${c - b} : ${a}`, `x = ${x}`, `Periksa: ${a}(${x}) + ${b} = ${c}`] }; } },
   { id: 'L1-01', level: 1, tp: 'TP1', kognitif: 'C1', tipe: 'pg', indikator: 'Mengenali koefisien', soal: 'Pada 3x + 5 = 20, bilangan 3 disebut …',
     opsi: ['koefisien', 'konstanta', 'variabel', 'penyelesaian'], kunci: 0, pembahasan: 'Koefisien adalah angka di depan variabel. Di neraca, 3x berarti 3 kardus.' },
   { id: 'L1-02', level: 1, tp: 'TP1', kognitif: 'C2', tipe: 'bs', indikator: 'Memeriksa penyelesaian dengan substitusi', soal: 'x = 4 adalah penyelesaian dari 2x + 3 = 11.', kunci: true, pembahasan: 'Substitusi: 2(4) + 3 = 11, kedua ruas sama.' },
@@ -405,17 +484,17 @@ const BANK = [
     return { soal: `Selesaikan <b>${a}x − ${b} = ${c}</b>. Nilai x adalah …`, jawab: x, satuan: '', label: 'nilai x',
       salah: [[c - b, `Kamu mengurangi ${b} lagi. Untuk menetralkan −${b}, kedua ruas ditambah ${b}.`], [c + b, `Langkah pertamamu benar (${a}x = ${c + b}), tetapi itu isi ${a} kardus. Bagi dengan ${a}.`], [(c - b) / a, `Tanda −${b} dinetralkan dengan menambah ${b}, bukan mengurangi.`]],
       petunjuk: [`Ruas kiri kurang ${b} jeruk. Netralkan dengan menambah ${b} di kedua ruas.`, `Setelah ditambah, bagi kedua ruas dengan ${a}.`],
-      langkah: [`${a}x − ${b} = ${c}`, `Tambah ${b} di kedua ruas: ${a}x = ${c} + ${b} = ${c + b}`, `Bagi ${a}: x = ${x}`, `Periksa: ${a}(${x}) − ${b} = ${c}`] }; } },
+      langkah: [`${a}x − ${b} = ${c}`, `${a}x − ${b} + ${b} = ${c} + ${b}`, `${a}x = ${c + b}`, `${a}x : ${a} = ${c + b} : ${a}`, `x = ${x}`, `Periksa: ${a}(${x}) − ${b} = ${c}`] }; } },
   { id: 'L2-G2', level: 2, tp: 'TP2', kognitif: 'C3', tipe: 'gen', indikator: 'Menyelesaikan ax + b = cx + d', gen() { const c = R(1, 4), k = R(2, 4), a = c + k, x = R(2, 10), b = R(1, 10), d = k * x + b;
     return { soal: `Selesaikan <b>${suku(a, b)} = ${suku(c, d)}</b>. Nilai x adalah …`, jawab: x, satuan: '', label: 'nilai x',
       salah: [[(d - b) / (a + c), `Kamu menjumlahkan koefisien ${a} + ${c}. Kardus yang sama di dua ruas dikurangkan: ${a}x − ${c}x = ${k}x.`], [d - b, `Itu isi ${k} kardus (${k}x = ${d - b}). Bagi kedua ruas dengan ${k}.`], [(d + b) / k, `Kamu menjumlahkan ${b} dan ${d}. Untuk menghilangkan +${b} di kiri, kedua ruas dikurangi ${b}.`]],
       petunjuk: [`Kardus ada di kedua ruas. Ambil ${suku(c, 0)} dari kedua piringan.`, `Setelah itu ambil ${b} jeruk dari kedua piringan, lalu bagi dengan ${k}.`],
-      langkah: [`${suku(a, b)} = ${suku(c, d)}`, `Kurangi ${suku(c, 0)} di kedua ruas: ${suku(k, b)} = ${d}`, `Kurangi ${b} di kedua ruas: ${suku(k, 0)} = ${d - b}`, `Bagi ${k}: x = ${x}`, `Periksa: kiri ${a * x + b}, kanan ${c * x + d}`] }; } },
+      langkah: [`${suku(a, b)} = ${suku(c, d)}`, `${a}x − ${suku(c, 0)} + ${b} = ${suku(c, 0)} − ${suku(c, 0)} + ${d}`, `${suku(k, b)} = ${d}`, `${k}x + ${b} − ${b} = ${d} − ${b}`, `${k}x = ${d - b}`, `${k}x : ${k} = ${d - b} : ${k}`, `x = ${x}`, `Periksa: kiri ${a * x + b}, kanan ${c * x + d}`] }; } },
   { id: 'L2-G3', level: 2, tp: 'TP2', kognitif: 'C3', tipe: 'gen', indikator: 'Menyelesaikan bentuk kurung p(x + q) = c', gen() { const p = R(2, 5), q = R(1, 8), x = R(2, 10), c = p * (x + q);
     return { soal: `Selesaikan <b>${p}(x + ${q}) = ${c}</b>. Nilai x adalah …`, jawab: x, satuan: '', label: 'nilai x',
       salah: [[(c - q) / p, `Kamu hanya mengalikan ${p} dengan x. Kurung dibuka penuh: ${p}(x + ${q}) = ${p}x + ${p * q}.`], [c / p, `Itu nilai (x + ${q}), bukan x. Kurangi ${q} dari hasil bagi.`], [c - p * q, `Itu isi ${p} kardus (${p}x). Bagi kedua ruas dengan ${p}.`]],
       petunjuk: [`Ada ${p} paket, masing-masing berisi 1 kardus dan ${q} jeruk. Buka kurungnya dulu.`, `Hasilnya ${p}x + ${p * q} = ${c}. Lanjutkan seperti bentuk ax + b = c.`],
-      langkah: [`${p}(x + ${q}) = ${c}`, `Buka kurung: ${p}x + ${p * q} = ${c}`, `Kurangi ${p * q}: ${p}x = ${c - p * q}`, `Bagi ${p}: x = ${x}`, `Periksa: ${p}(${x} + ${q}) = ${c}`] }; } },
+      langkah: [`${p}(x + ${q}) = ${c}`, `${p}x + ${p * q} = ${c}`, `${p}x + ${p * q} − ${p * q} = ${c} − ${p * q}`, `${p}x = ${c - p * q}`, `${p}x : ${p} = ${c - p * q} : ${p}`, `x = ${x}`, `Periksa: ${p}(${x} + ${q}) = ${c}`] }; } },
   { id: 'L2-01', level: 2, tp: 'TP2', kognitif: 'C3', tipe: 'pg', indikator: 'Menyelesaikan ax − b = c', soal: 'Penyelesaian dari 3x − 4 = 11 adalah …', opsi: ['x = 5', 'x = 15', 'x = 7', 'x = 3'], kunci: 0,
     pembahasan: '3x = 11 + 4 = 15, lalu x = 15 ÷ 3 = 5. Nilai 15 adalah isi 3 kardus, bukan 1 kardus.' },
   { id: 'L2-02', level: 2, tp: 'TP2', kognitif: 'C4', tipe: 'pg', indikator: 'Menentukan langkah efisien untuk variabel di dua ruas', soal: 'Pada 5x + 2 = 2x + 14, langkah awal yang paling efisien adalah …',
@@ -426,18 +505,18 @@ const BANK = [
     return { soal: `Selesaikan <b>${c} − ${a}x = ${d}</b>. Nilai x adalah …`, jawab: x, satuan: '', label: 'nilai x',
       salah: [[c - d, `Itu isi ${a} kardus (${a}x = ${c - d}). Bagi kedua ruas dengan ${a}.`], [(c + d) / a, `Kamu menambah ${d}. Pindahkan ${a}x ke kanan dan ${d} ke kiri, sehingga ${c} − ${d} = ${a}x.`]],
       petunjuk: [`Dari ${c} diambil ${a} kardus, sisanya ${d}. Berarti ${a} kardus berisi berapa jeruk?`, `${a}x = ${c} − ${d}. Lanjutkan dengan membagi ${a}.`],
-      langkah: [`${c} − ${a}x = ${d}`, `Kurangi ${c} di kedua ruas: −${a}x = ${tanda(d - c)}`, `Bagi kedua ruas dengan −${a}: x = ${tanda(d - c)} ÷ (−${a}) = ${x}`, `Periksa: ${c} − ${a}(${x}) = ${d}`] }; } },
+      langkah: [`${c} − ${a}x = ${d}`, `${c} − ${a}x + ${a}x = ${d} + ${a}x`, `${c} = ${d} + ${a}x`, `${c} − ${d} = ${d} − ${d} + ${a}x`, `${c - d} = ${a}x`, `x = ${c - d} : ${a} = ${x}`, `Periksa: ${c} − ${a}(${x}) = ${d}`] }; } },
   { id: 'L3-G2', level: 3, tp: 'TP3', kognitif: 'C4', tipe: 'gen', indikator: 'Memodelkan dan menyelesaikan cerita ax + b = c', gen() { const [w, o] = P([['kardus', 'spidol'], ['kotak', 'penghapus'], ['kantong', 'kelereng'], ['toples', 'permen']]), n = R(2, 6), x = R(3, 12), m = R(1, 9), T = n * x + m;
     return { soal: `Pak Hazz membeli ${n} ${w} ${o} yang isinya sama, ditambah ${m} ${o} lepas. Seluruhnya ada ${T} ${o}. Isi satu ${w} adalah …`, jawab: x, satuan: o,
       salah: [[T - m, `Itu isi seluruh ${n} ${w} (${n}x = ${T - m}). Bagi dengan ${n}.`], [(T + m) / n, `Kamu menambah ${m}. ${m} ${o} lepas harus dikurangkan dari total.`], [T / n, `Kamu membagi total dengan ${n}, padahal ${m} ${o} lepas bukan isi ${w}. Kurangi ${m} dulu.`]],
       petunjuk: [`Misalkan isi satu ${w} = x. Apa saja yang dijumlahkan hingga menjadi ${T}?`, `Modelnya ${n}x + ${m} = ${T}. Selesaikan seperti bentuk ax + b = c.`],
-      langkah: [`Model: ${n}x + ${m} = ${T}`, `${n}x = ${T} − ${m} = ${T - m}`, `x = ${T - m} ÷ ${n} = ${x}`, `Jadi satu ${w} berisi ${x} ${o}.`] }; } },
+      langkah: [`Model: ${n}x + ${m} = ${T}`, `${n}x + ${m} − ${m} = ${T} − ${m}`, `${n}x = ${T - m}`, `x = ${T - m} : ${n} = ${x}`, `Jadi satu ${w} berisi ${x} ${o}.`] }; } },
   { id: 'L3-G3', level: 3, tp: 'TP3', kognitif: 'C4', tipe: 'gen', indikator: 'Memodelkan cerita dengan variabel di dua ruas', gen() { const [n1, n2] = P([['Ani', 'Budi'], ['Sari', 'Dimas'], ['Rina', 'Joko']]), [w, o] = P([['kotak', 'pensil'], ['kantong', 'kelereng'], ['toples', 'permen']]),
       c = R(1, 3), k = R(2, 4), a = c + k, x = R(3, 10), b = R(1, 9), d = k * x + b;
     return { soal: `${n1} memiliki ${a} ${w} ${o} dan ${b} ${o} lepas. ${n2} memiliki ${c} ${w} ${o} dan ${d} ${o} lepas. Isi tiap ${w} sama banyak, dan jumlah ${o} mereka sama. Isi satu ${w} adalah …`, jawab: x, satuan: o,
       salah: [[(d - b) / (a + c), `Kamu menjumlahkan banyak ${w} (${a} + ${c}). Karena jumlah ${o} sama, ${w} dikurangkan: ${a} − ${c} = ${k}.`], [d - b, `Itu isi ${k} ${w}. Bagi dengan ${k}.`], [(d + b) / k, `Kamu menambah ${b}. Untuk menyamakan, ${b} ${o} lepas dikurangkan dari ${d}.`]],
       petunjuk: [`Misalkan isi satu ${w} = x. Tulis jumlah ${o} ${n1} dan jumlah ${o} ${n2}, lalu samakan.`, `Modelnya ${suku(a, b)} = ${suku(c, d)}. Kumpulkan x di satu ruas.`],
-      langkah: [`Model: ${suku(a, b)} = ${suku(c, d)}`, `Kurangi ${suku(c, 0)} dan ${b} di kedua ruas: ${k}x = ${d} − ${b} = ${d - b}`, `x = ${d - b} ÷ ${k} = ${x}`, `Periksa: ${a * x + b} = ${c * x + d}`] }; } },
+      langkah: [`Model: ${suku(a, b)} = ${suku(c, d)}`, `${a}x − ${suku(c, 0)} + ${b} = ${d}`, `${k}x = ${d} − ${b} = ${d - b}`, `x = ${d - b} : ${k} = ${x}`, `Periksa: ${a * x + b} = ${c * x + d}`] }; } },
   { id: 'L3-01', level: 3, tp: 'TP2', kognitif: 'C5', tipe: 'pg', indikator: 'Mengevaluasi penyelesaian dengan koefisien negatif',
     soal: 'Dua siswa menyelesaikan 14 − 2x = 6. Ani menjawab x = 4, Budi menjawab x = −4. Pernyataan yang paling tepat adalah …',
     opsi: ['Ani benar, karena 14 − 2(4) = 6', 'Budi benar, karena (−8) ÷ 2 = −4', 'Keduanya salah, karena x harus 10', 'Keduanya benar, karena tanda tidak berpengaruh'], kunci: 0,
@@ -535,8 +614,8 @@ const jepit = (v, r, s) => Math.max(r, Math.min(s, v));
 /* ---------- Pas layar: bila isi slide lebih tinggi dari layar, huruf slide itu dikecilkan bertahap ---------- */
 function pasLayar() {
   const st = $('#stage'), el = $$('.slide', st)[S.aktif]; if (!el) return; el.style.fontSize = ''; if (innerWidth <= 900) return;
-  const besar = { materi: 1.1, konsep: 1.2, urutkan: 1.15, pasangkan: 1.2, kuis: 1.25, latihan: 1.25, tinjau: 1.2, refleksi: 1.2, rekap: 1.25, 'benar-salah': 1.1 }[el.dataset.tipe] || 1;
-  const lebih = () => [st, el, ...$$('.sisi,.layar,.flip,.penuh', el)].some(x => x.clientHeight && x.scrollHeight > x.clientHeight + 2);
+  const besar = { materi: 1.1, variasi: 1.12, konsep: 1.2, urutkan: 1.15, pasangkan: 1.2, kuis: 1.25, latihan: 1.25, tinjau: 1.2, refleksi: 1.2, rekap: 1.25, 'benar-salah': 1.1 }[el.dataset.tipe] || 1;
+  const lebih = () => [st, el, ...$$('.sisi,.layar,.flip,.penuh,.jk,.cara', el)].some(x => x.clientHeight && x.scrollHeight > x.clientHeight + 2);
   let f = besar; el.style.fontSize = f + 'em'; while (f > .84 && lebih()) { f -= .03; el.style.fontSize = f + 'em'; }
 }
 let pasNanti = 0; const jadwalPas = () => { cancelAnimationFrame(pasNanti); pasNanti = requestAnimationFrame(pasLayar); };
@@ -590,13 +669,56 @@ function neracaPersamaan(w, o) {
   const p = $('.pers', w), [k, t, n] = p.children;
   return papanNeraca($('.svg', w), { ...o, ubah(L, R, d) { k.textContent = suku(L.x, L.c); n.textContent = suku(R.x, R.c); t.textContent = d ? '≠' : '='; p.classList.toggle('miring', !!d); if (o.ubah) o.ubah(L, R, d); } });
 }
-/* Persamaan ditulis bertahap, tanda = selalu lurus. baris: [tampil mulai langkah ke-, ruas kiri, ruas kanan, operasi pada kedua ruas] */
-function papanPersamaan(baris) { return k => `<div class="papan-p">${baris.filter(b => k >= b[0]).map((b, i, a) => { const kls = b[3] === '✓' ? ' cek' : i && i === a.length - 1 ? ' akhir' : '', op = b[3] && b[3] !== '✓' ? `<span class="op">${b[3]}</span>` : '<span></span>'; return `${op}<span class="ki${kls}">${b[1]}</span><span>${b[3] === '✓' ? '✓' : '='}</span><span class="ka${kls}">${b[2]}</span>${op}`; }).join('')}</div>`; }
+/* Persamaan ditulis bertahap, tanda = selalu lurus. baris: [tampil mulai langkah ke-, ruas kiri, ruas kanan, jenis, operasi]
+   jenis 'asal' = baris merah yang menunjukkan asal-usul baris berikutnya; '✓' = pemeriksaan. */
+const tulisBaris = baris => `<div class="papan-p${baris.length > 8 ? ' rapat' : ''}">${baris.map((b, i) => { const j = b[3], kls = j === 'asal' ? ' asal' : j === '✓' ? ' cek' : i === baris.length - 1 && i ? ' akhir' : '', op = k => b[4] ? `<span class="op ${k}">${b[4]}</span>` : `<span class="${k}"></span>`; return `${op('kr')}<span class="ki${kls}">${b[1]}</span><span class="${kls}">${j === '✓' ? '✓' : '='}</span><span class="ka${kls}">${b[2]}</span>${op('kn')}`; }).join('')}</div>`;
+function papanPersamaan(baris, cap) { return k => tulisBaris(baris.filter(b => k >= b[0])) + (cap ? `<p class="cap" style="margin-top:auto">${cap}</p>` : ''); }
+
+/* ---------- Gelas ilmu: isi 0 sampai 1. isiGelas() mengubah tinggi airnya. ---------- */
+let NGELAS = 0;
+function gelas(isi = 0) { const id = 'gl' + (++NGELAS);
+  return `<svg class="gelas" viewBox="0 0 120 160" aria-hidden="true"><defs><clipPath id="${id}"><path d="M16 12H104L94 146Q93 152 87 152H33Q27 152 26 146Z"/></clipPath></defs><g clip-path="url(#${id})"><rect width="120" height="160" fill="var(--accw)" opacity=".5"/><g class="air" style="transform:translateY(${152 - 128 * isi}px)"><path class="ombak" d="M0 4q15 -8 30 0t30 0t30 0t30 0t30 0t30 0V170H0Z" fill="#2f9fd0"/></g></g><path d="M16 12H104L94 146Q93 152 87 152H33Q27 152 26 146Z" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/><path d="M30 30L37 120" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".55"/></svg>`; }
+const isiGelas = (w, isi) => { $('.air', w).style.transform = `translateY(${152 - 128 * isi}px)`; };
+/* ---------- Tiga jalur belajar (diferensiasi menurut kesiapan). Jumlah siswa diingat per kelas, tanpa nama. ---------- */
+const JALUR = [{ n: 'Mengisi', b: '0 atau 1 benar', isi: .2 }, { n: 'Menambah', b: '2 benar', isi: .55 }, { n: 'Berbagi', b: '3 benar', isi: .9 }];
+const kunciJalur = () => `papan-jalur:${new URLSearchParams(location.search).get('kelas')}:${CONFIG.id}`;
+const bacaJalur = () => { try { const a = JSON.parse(localStorage.getItem(kunciJalur())); return location.search.includes('kelas=') && Array.isArray(a) && a.length === 3 ? a : [0, 0, 0]; } catch (e) { return [0, 0, 0]; } };
+const simpanJalur = () => { if (!location.search.includes('kelas=')) return; try { localStorage.setItem(kunciJalur(), JSON.stringify(S.jalur)); } catch (e) { /* penyimpanan diblokir */ } };
+const DIAM = matchMedia('(prefers-reduced-motion: reduce)');
+/* Pewaktu adegan: semua jadwal lama dibatalkan saat adegan berpindah langkah. */
+function pewaktu() { let a = []; return { nanti(f, ms) { if (DIAM.matches) { f(); return; } const id = setTimeout(f, ms); a.push(id); TIM.add(id); }, batal() { a.forEach(clearTimeout); a = []; } }; }
+
+/* ---------- Adegan kios jeruk (dunia nyata, belum ada huruf dan persamaan). tampil(k): 0 datang, 1 dua kardus, 2 tiga jeruk, 3 sebelas jeruk ---------- */
+function adeganPasar(w) {
+  const jr = (x, y, c = '', r = 13) => `<g class="${c}"><g transform="translate(${x} ${y})"><circle r="${r}" fill="#f48a1b"/><circle r="${r}" fill="none" stroke="#b85a08" stroke-width="1.5"/><circle cx="${-r * .35}" cy="${-r * .35}" r="${r * .25}" fill="#ffc27a"/><path d="M0 ${-r}q5 -7 10 -2q-4 5 -10 2z" fill="#3c8d40"/></g></g>`;
+  const kd = (x, c) => `<g class="g ${c}"><g transform="translate(${x} -50)"><rect width="60" height="50" rx="3" fill="#c98f4e"/><path d="M0 0H60V14H0Z" fill="#b87c3b"/><path d="M24 0H36V22H24Z" fill="#ead2a4"/><rect width="60" height="50" rx="3" fill="none" stroke="#7a4c1c" stroke-width="2"/><circle cx="30" cy="36" r="7" fill="#f48a1b" opacity=".75"/></g></g>`;
+  const peti = (x, n) => `<g transform="translate(${x} 372)">${Array.from({ length: n }, (_, i) => jr(16 + (i % 6) * 23, i < 6 ? -42 : -58, '', 13)).join('')}<path d="M0 -38H148L140 8H8Z" fill="#a9713a" stroke="#6b431b" stroke-width="2"/><path d="M2 -24H146M5 -8H143" stroke="#6b431b" stroke-width="2"/></g>`;
+  const garis = Array.from({ length: 15 }, (_, i) => `<path d="M${i * 60} 0H${i * 60 + 60}V74q-30 34 -60 0Z" fill="${i % 2 ? '#fff3dc' : '#c6402e'}"/>`).join('');
+  const T = [[-52, -14], [-26, -14], [0, -14], [26, -14], [52, -14], [-39, -36], [-13, -36], [13, -36], [39, -36], [-13, -58], [13, -58]];
+  w.innerHTML = `<svg viewBox="0 0 900 520" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Kios jeruk dengan timbangan dua piringan. Pak Hazz membeli dua kardus jeruk yang masih tertutup."><rect width="900" height="520" fill="#f6e3bd"/><rect y="90" width="900" height="300" fill="#e9cf9c"/>${[150, 220, 290].map(y => `<path d="M0 ${y}H900" stroke="#d8ba82" stroke-width="3"/>`).join('')}
+    <rect x="26" y="60" width="18" height="330" fill="#8a5a2b"/><rect x="856" y="60" width="18" height="330" fill="#8a5a2b"/>${garis}
+    <g><path d="M350 92V122M550 92V122" stroke="#6b431b" stroke-width="3"/><rect x="330" y="120" width="240" height="56" rx="8" fill="#7a4c1c"/><text x="450" y="158" text-anchor="middle" font-size="30" font-weight="800" fill="#ffe9c2">Jeruk segar</text></g>
+    <g transform="translate(150 250)"><path d="M-66 150Q-66 62 0 62T66 150Z" fill="#2e7d5b"/><path d="M0 64V150" stroke="#215c43" stroke-width="3"/><rect x="-13" y="38" width="26" height="30" rx="9" fill="#c98d62"/><circle r="42" fill="#d79c70"/><path d="M-43 -10Q-46 -58 0 -60T43 -10Q0 -24 -43 -10Z" fill="#20242c"/><circle cx="-14" cy="4" r="4" fill="#222"/><circle cx="16" cy="4" r="4" fill="#222"/><path d="M-12 20Q2 31 16 19" fill="none" stroke="#7a3b1e" stroke-width="3.5" stroke-linecap="round"/></g>
+    <g transform="translate(742 250)"><path d="M-70 150Q-70 58 0 58T70 150Z" fill="#8a4f9e"/><path d="M-32 78H32V150H-32Z" fill="#f3ead8"/><circle r="44" fill="#6d3a80"/><path d="M-46 4Q-58 78 0 84T46 4Z" fill="#6d3a80"/><ellipse cy="5" rx="29" ry="33" fill="#e0a97e"/><circle cx="-11" cy="3" r="4" fill="#222"/><circle cx="11" cy="3" r="4" fill="#222"/><path d="M-11 18Q0 28 11 18" fill="none" stroke="#7a3b1e" stroke-width="3.5" stroke-linecap="round"/></g>
+    <rect y="388" width="900" height="26" fill="#a8703a"/><rect y="414" width="900" height="106" fill="#8a5a2b"/>${[0, 1, 2, 3, 4, 5].map(i => `<path d="M${i * 150 + 75} 414V520" stroke="#6b431b" stroke-width="3"/>`).join('')}${peti(728, 10)}
+    <path d="M392 388L412 318H488L508 388Z" fill="#37474f"/><rect x="380" y="382" width="140" height="10" rx="4" fill="#263238"/><g class="g pl" style="transform-origin:450px 322px"><path d="M330 322H570" stroke="#546e7a" stroke-width="12" stroke-linecap="round"/><path d="M450 322V352" stroke="#e53935" stroke-width="5" stroke-linecap="round"/></g><circle cx="450" cy="322" r="10" fill="#cfd8dc"/><path d="M450 356v10" stroke="#fff" stroke-width="3"/>
+    <g class="g kr"><path d="M330 322V286" stroke="#546e7a" stroke-width="9"/><g transform="translate(330 284)">${kd(-64, 'k0')}${kd(4, 'k1')}${[[-36, -64], [0, -64], [36, -64]].map(([x, y], i) => `<g class="g jl${i}">${jr(x, y)}</g>`).join('')}</g><path d="M240 284H420Q410 304 330 304T240 284Z" fill="#dca63a" stroke="#8b6314" stroke-width="2"/></g>
+    <g class="g kn"><path d="M570 322V286" stroke="#546e7a" stroke-width="9"/><g transform="translate(570 284)">${T.map(([x, y], i) => `<g class="g jk${i}">${jr(x, y)}</g>`).join('')}</g><path d="M480 284H660Q650 304 570 304T480 284Z" fill="#dca63a" stroke="#8b6314" stroke-width="2"/></g>
+    <g class="g hit" style="opacity:0"><circle cx="570" cy="180" r="30" fill="#fff" stroke="#c6402e" stroke-width="4"/><text x="570" y="191" text-anchor="middle" font-size="31" font-weight="800" fill="#222">0</text></g></svg>`;
+  const q = c => $('.' + c, w), W = pewaktu(), geser = (c, x, y, o = 1) => { const e = q(c); e.style.transform = `translate(${x}px,${y}px)`; e.style.opacity = o; };
+  const miring = d => { q('pl').style.transform = `rotate(${-Math.asin(d / 120) * 180 / Math.PI}deg)`; geser('kr', 0, d); geser('kn', 0, -d); };
+  const jeruk = n => { for (let i = 0; i < 11; i++) geser('jk' + i, i < n ? 0 : 120, i < n ? 0 : 10, i < n ? 1 : 0); $('.hit text', w).textContent = n; miring(Math.min(26, (11 - n) * 7)); };
+  return { tampil(k) { W.batal(); q('hit').style.opacity = k >= 3 ? 1 : 0;
+    geser('k0', k ? 0 : -122, k ? 0 : 104); geser('k1', k ? 0 : -122, k ? 0 : 104);
+    [0, 1, 2].forEach(i => { if (k === 2) { geser('jl' + i, 60, -90, 0); W.nanti(() => geser('jl' + i, 0, 0), 250 + i * 450); } else geser('jl' + i, k > 2 ? 0 : 60, k > 2 ? 0 : -90, k > 2 ? 1 : 0); });
+    if (k < 3) { jeruk(0); if (!k) miring(0); else W.nanti(() => miring(26), 500); }
+    else { jeruk(0); for (let n = 1; n <= 11; n++) W.nanti(() => jeruk(n), 500 + n * 480); } } };
+}
 
 const RENDER = {
   judul(s, el) {
     const teks = `<p class="eb">${CONFIG.mapel} · Kelas ${CONFIG.kelas} · Fase ${CONFIG.fase}</p><h1>${s.judul}</h1><p class="lead">${s.sub || ''}</p>
-      <div class="aksi"><button class="btn" data-go="1">Mulai belajar →</button></div><p class="soft"><b>${CONFIG.guru}</b> · ${CONFIG.sekolah}<br>${CONFIG.jp} JP x ${CONFIG.menitJP} menit. Tekan Mulai jam (atau tombol J) saat pelajaran dimulai.</p>`;
+      <div class="aksi"><button class="btn" data-go="1">Mulai belajar →</button></div><p class="soft"><b>${CONFIG.guru}</b> · ${CONFIG.sekolah}<br>${CONFIG.pertemuan} pertemuan, masing-masing ${CONFIG.jp} JP x ${CONFIG.menitJP} menit. Tekan Mulai jam (atau tombol J) saat pelajaran dimulai.</p>`;
     el.innerHTML = s.pasang ? `<div class="gk"><div class="sisi" style="justify-content:center;gap:1em">${teks}</div><div class="layar pt-gambar"></div></div>` : teks;
     if (s.pasang) { $('.gk', el).style.gridTemplateColumns = innerWidth > 900 ? 'minmax(0,1fr) minmax(0,1.15fr)' : ''; s.pasang($('.layar', el)); }
     $('[data-go]', el).onclick = () => go(1);
@@ -604,18 +726,12 @@ const RENDER = {
   materi(s, el) {
     el.innerHTML = kpl(s) + `<ol class="kol">${s.poin.map((p, i) => `<li class="kartu"><b style="color:var(--acc)">${s.penanda === 'TP' ? 'TP' + (i + 1) : '•'}</b> ${p}</li>`).join('')}</ol>`;
   },
-  pemantik(s, el) {
-    el.innerHTML = kpl(s) + `<div class="gk kanan"><div class="sisi"><p class="lead">${s.soal}</p>${TIMER_HTML}
-      ${s.petunjuk.map(p => `<div class="kartu pt" hidden><b>Petunjuk:</b> ${p}</div>`).join('')}<div class="aksi"><button class="btn o" data-m>Tampilkan petunjuk</button><button class="btn o" data-u>↺ Sembunyikan</button></div></div><div class="kartu layar">${s.gambar || ''}</div></div>`;
-    if (s.pasang) s.pasang($('.layar', el));
-    timer(el, s.detik || 30); bukaBertahap(el, '.pt', $('[data-m]', el), $('[data-u]', el), 'Tampilkan petunjuk');
-  },
   simulasi(s, el) {
     const v = {}, rows = [], MAXB = 8; let sudah = false, buka = !s.tebak, alat = null;
     el.innerHTML = kpl(s) + `<div class="gk"><div class="kartu layar"><div class="svg"></div>${s.cap ? `<p class="cap">${s.cap}</p>` : ''}</div><div class="sisi"><p class="lead">${s.soal}</p>
       <div class="kartu" style="display:grid;gap:.25em">${s.slider.map(x => `<label for="sl-${x.k}"><b>${x.label}:</b> <output id="o-${x.k}">${x.val}</output></label><input type="range" id="sl-${x.k}" min="${x.min}" max="${x.max}" step="1" value="${x.val}">`).join('')}<dl class="hasil" style="display:grid;grid-template-columns:auto 1fr;gap:.1em 1em;margin:.2em 0 0"></dl></div>
       ${s.tebak ? `<form class="aksi tebak" novalidate><b>P′(</b><input type="text" aria-label="Tebakan absis P aksen" autocomplete="off"><b>,</b><input type="text" aria-label="Tebakan ordinat P aksen" autocomplete="off"><b>)</b><button class="btn">Cek tebakan</button></form><div class="utb"><div class="umpan" hidden aria-live="polite"></div></div>` : ''}
-      <div class="aksi"><button class="btn${s.tebak ? ' o' : ''}" data-c>Catat ke tabel</button><button class="btn o" data-h>↺ Hapus tabel</button><button class="btn o" data-t disabled>Rumuskan temuan</button></div><p class="soft st" aria-live="polite" style="font-size:.85em"></p>
+      <div class="aksi"><button class="btn${s.tebak ? ' o' : ''}" data-c>Catat ke tabel</button><button class="btn o" data-h aria-label="Hapus tabel">↺</button><button class="btn o" data-t disabled>Temuan</button></div><p class="soft st" aria-live="polite" style="font-size:.85em"></p>
       <div class="kartu tb" hidden style="padding:.3em .6em"><table><thead><tr>${s.kolom.map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody></tbody></table></div><div class="umpan ok tm" hidden><b>Temuanmu:</b> ${s.temuan}</div></div></div>`;
     const kotak = $$('.tebak input', el), U = $('.utb .umpan', el);
     const tutup = () => { if (s.tebak) { buka = false; U.hidden = true; kotak.forEach(t => t.value = ''); if (alat) alat.tandai(null); } };
@@ -651,11 +767,11 @@ const RENDER = {
     tb.forEach((t, i) => { t.onclick = () => pilih(i); t.onkeydown = e => { const m = { ArrowRight: (i + 1) % tb.length, ArrowLeft: (i + tb.length - 1) % tb.length }; if (e.key in m) { e.preventDefault(); pilih(m[e.key], true); } }; });
   },
   langkah(s, el) {
-    const daftar = `<ol class="kol">${s.langkah.map((l, i) => `<li class="kartu lk" style="display:flex;gap:.8em;padding:.5em .8em"><b class="hrf">${i + 1}</b><div><b>${l[0]}</b><br><span class="soft">${l[1]}</span></div></li>`).join('')}</ol>
-      <div class="aksi"><button class="btn" data-m></button><button class="btn o" data-u>↺ Sembunyikan</button></div>`;
-    el.innerHTML = kpl(s) + (s.gambar ? `<div class="gk"><div class="kartu layar gb"></div><div class="sisi"><p class="lead">${s.soal}</p>${daftar}</div></div>` : `<p class="lead">${s.soal}</p>${daftar}`);
+    const daftar = `<div class="aksi"><button class="btn" data-m></button><button class="btn o" data-u>↺ Ulang</button></div><ol class="kol">${s.langkah.map((l, i) => `<li class="kartu lk" style="display:flex;gap:.8em"><b class="hrf">${i + 1}</b><div><b>${l[0].replace(/^\d\. /, '')}</b><br><span class="soft">${l[1]}</span></div></li>`).join('')}</ol>`;
+    el.innerHTML = kpl(s) + `<div class="gk"><div class="kartu layar gb"></div><div class="sisi"><p class="lead">${s.soal}</p>${daftar}</div></div>`;
     bukaBertahap(el, '.lk', $('[data-m]', el), $('[data-u]', el), 'Buka langkah berikutnya');
-    if (s.gambar) { const g = () => { const k = $$('.lk', el).filter(x => !x.hidden).length, w = $('.gb', el); if (!k && s.coba) s.coba(w); else w.innerHTML = s.gambar(k); }; ['[data-m]', '[data-u]'].forEach(q => $(q, el).addEventListener('click', g)); g(); }
+    const g = () => { const lk = $$('.lk', el).filter(x => !x.hidden), k = lk.length, w = $('.gb', el); if (!k && s.coba) s.coba(w); else w.innerHTML = s.gambar(k); if (k) lk[k - 1].scrollIntoView({ block: 'nearest' }); };
+    ['[data-m]', '[data-u]'].forEach(q => $(q, el).addEventListener('click', g)); g();
   },
   urutkan(s, el) {
     const n = s.langkah.length; let pool, pl, sudah = false;
@@ -729,31 +845,26 @@ const RENDER = {
     baru();
   },
   diskusi(s, el) {
-    el.innerHTML = kpl(s) + `<div class="gk kanan"><div class="sisi"><p class="lead">${s.soal}</p><ol style="margin:0;padding-left:1.4em">${s.langkah.map(l => `<li>${l}</li>`).join('')}</ol></div>
-      <div class="sisi kn"><div class="kartu aksi"><b>Waktu diskusi</b>${TIMER_HTML}</div><div class="kartu layar" style="flex:1 1 0"></div><div class="aksi"><button class="btn o" data-j>Buka jawaban</button></div><div class="umpan ok" hidden><b>Kesimpulan:</b> ${s.jawab}</div></div></div>`;
-    const w = $('.layar', el); if (s.pasang) s.pasang(w); else w.hidden = true;
-    timer(el, s.durasi || 60); $('[data-j]', el).onclick = () => { $('.umpan', el).hidden = false; $('[data-j]', el).hidden = true; };
+    el.innerHTML = kpl(s) + `<div class="gk kanan"><div class="sisi"><p class="lead">${s.soal}</p><ol style="margin:0;padding-left:1.4em">${s.langkah.map(l => `<li>${l}</li>`).join('')}</ol>${TIMER_HTML}<div class="aksi"><button class="btn o" data-j>Buka jawaban</button></div><div class="umpan ok" hidden><b>Jawaban:</b> ${s.jawab}</div></div><div class="kartu layar"></div></div>`;
+    s.pasang($('.layar', el)); timer(el, s.durasi || 60); $('[data-j]', el).onclick = () => { $('[data-j]', el).hidden = true; const u = $('.umpan', el); u.hidden = false; u.scrollIntoView({ block: 'nearest' }); };
   },
   refleksi(s, el) {
-    el.innerHTML = kpl(s) + `<div class="kol">${s.tujuan.map((t, i) => `<div class="kartu nilai" data-i="${i}"><p><b>${i + 1}.</b> ${t.t}</p><div class="rb" role="radiogroup" aria-label="Penilaian tujuan ${i + 1}" >${['Belum paham', 'Hampir paham', 'Sudah paham'].map((n, j) => `<button class="chip" role="radio" aria-checked="false" data-v="${j + 1}">${n}</button>`).join('')}</div></div>`).join('')}</div>
+    el.innerHTML = kpl(s) + `<div style="display:grid;grid-template-columns:minmax(0,1fr) 7.5em;gap:1em;align-items:stretch"><div class="kol">${s.tujuan.map((t, i) => `<div class="kartu nilai" data-i="${i}"><p><b>${i + 1}.</b> ${t.t}</p><div class="rb" role="radiogroup" aria-label="Penilaian tujuan ${i + 1}" >${['Belum paham', 'Hampir paham', 'Sudah paham'].map((n, j) => `<button class="chip" role="radio" aria-checked="false" data-v="${j + 1}">${n}</button>`).join('')}</div></div>`).join('')}</div><div class="isi-g" style="height:100%;max-height:15em">${gelas(.05)}</div></div>
       <div class="kol hs" aria-live="polite"></div><details class="kartu"><summary><b>Tiket keluar:</b> ${s.tiket}</summary><p style="margin-top:.5em">${s.contoh}</p></details>`;
     const hasil = () => { const w = $('.hs', el); w.innerHTML = '';
       s.tujuan.forEach((t, i) => { const r = S.rating[i]; if (!r || r === 3) return; const d = document.createElement('div'); d.className = 'umpan'; d.innerHTML = `Tujuan ${i + 1} masih ${r === 1 ? 'belum paham' : 'hampir paham'}. `;
         const b = tombol('Ulangi slide terkait', 'btn s'); b.onclick = () => go(SLIDES.findIndex(x => x.id === t.ulang)); d.append(b); w.append(d); });
       if (s.tujuan.every((t, i) => S.rating[i] === 3)) umpan(w.appendChild(document.createElement('div')), true, 'Mantap.', 'Coba jelaskan ketiga tujuan itu ke temanmu untuk memastikan.'); };
-    $$('[data-i]', el).forEach(r => $$('[data-v]', r).forEach(b => b.onclick = () => { S.rating[+r.dataset.i] = +b.dataset.v; $$('[data-v]', r).forEach(x => x.setAttribute('aria-checked', x === b)); hasil(); }));
+    $$('[data-i]', el).forEach(r => $$('[data-v]', r).forEach(b => b.onclick = () => { S.rating[+r.dataset.i] = +b.dataset.v; $$('[data-v]', r).forEach(x => x.setAttribute('aria-checked', x === b)); isiGelas($('.isi-g', el), s.tujuan.reduce((t, _, i) => t + [0, .25, .6, 1][S.rating[i] || 0], 0) / s.tujuan.length * .92 + .04); hasil(); }));
   },
   tinjau(s, el) {
-    el.innerHTML = kpl(s) + '<p class="soft">Kesalahan adalah bahan belajar. Baca penyebabnya, lalu kerjakan ulang soal serupa di slide Latihan tanpa melihat pembahasan.</p><div class="kol dl" aria-live="polite"></div>';
-    const g = () => {
-      const w = $('.dl', el); w.innerHTML = '';
-      if (!S.salah.length) { umpan(w.appendChild(document.createElement('div')), true, 'Belum ada kesalahan tercatat.', 'Jika kamu sudah mengerjakan kuis dan latihan, itu kabar baik. Jika belum, kerjakan dulu, lalu kembali ke sini.'); return; }
-      S.salah.forEach((x, n) => {
-        const d = document.createElement('div'); d.className = 'kartu';
-        d.innerHTML = `<p class="eb">${n + 1} · ${x.sumber}</p><div>${x.soal}</div><p><b>Jawabanmu:</b> ${esc(x.jawab)} &nbsp;·&nbsp; <b>Seharusnya:</b> ${esc(x.benar)}</p><div class="umpan no"><b>Penyebab dan perbaikan:</b> ${x.alasan}</div>`;
-        w.append(d);
-      });
-    };
+    const c = s.kasus; let sudah = false;
+    el.innerHTML = kpl(s) + `<div class="gk"><div class="sisi"><p class="lead">${c.soal} <b>Ketuk baris pertama yang salah.</b></p><ol class="kerja">${c.baris.map((b, i) => `<li><button type="button" data-i="${i}">${b}</button></li>`).join('')}</ol><div class="umpan" hidden aria-live="polite"></div></div><div class="sisi"><div class="catatan"><b>Buku salah</b> (salin ke halaman belakang bukumu)<div class="bs"></div></div><div class="kol dl" aria-live="polite"></div></div></div>`;
+    const U = $('.umpan', el), B = $('.bs', el), kosong = () => { B.innerHTML = 'Soal: …<br>Letak salahku: …<br>Sebabnya: …<br>Yang benar: …'; }; kosong();
+    $$('.kerja button', el).forEach(b => b.onclick = () => { const i = +b.dataset.i, ok = i === c.salah; $$('.kerja button', el).forEach(x => x.classList.remove('benar', 'salah')); b.classList.add(ok ? 'salah' : 'benar');
+      if (ok) { umpan(U, true, 'Ketemu.', c.sebab); B.innerHTML = `Soal: ${c.s}<br>Letak salahku: baris ${i + 1}<br>Sebabnya: ${c.singkat}<br>Yang benar: ${c.benar}`; } else umpan(U, 'info', i < c.salah ? 'Baris ini masih benar.' : 'Baris ini ikut salah, tetapi bukan yang pertama.', 'Bandingkan setiap baris dengan baris di atasnya.');
+      if (!sudah) { sudah = true; poin(s.id, s.judul, ok); } });
+    const g = () => { const w = $('.dl', el); w.innerHTML = S.salah.length ? '<b>Kesalahan dari kuis hari ini</b>' : ''; S.salah.slice(-6).forEach(x => { const d = document.createElement('details'); d.className = 'kartu'; d.style.padding = '.4em .8em'; d.innerHTML = `<summary>${polos(x.soal).slice(0, 90)}</summary><p><b>Dijawab:</b> ${esc(x.jawab)} &nbsp; <b>Seharusnya:</b> ${esc(x.benar)}</p><p class="soft">${x.alasan}</p>`; w.append(d); }); };
     g(); return { onShow: g };
   },
   rekap(s, el) {
@@ -787,6 +898,50 @@ const RENDER = {
     $('[data-baru]', el).onclick = () => { const r = (a, b) => a + Math.floor(Math.random() * (b - a + 1)); let a, c, b, x, d; do { a = r(2, 4); c = r(0, a - 1); x = r(2, 6); b = r(1, 8); d = (a - c) * x + b; } while (d > 18 || (soal.L.x === a && soal.L.c === b && soal.x === x)); soal = { L: { x: a, c: b }, R: { x: c, c: d }, x }; mulai(); };
     $('[data-t]', el).onclick = () => { $('.tm', el).hidden = false; $('.tm', el).scrollIntoView({ block: 'nearest' }); };
     mulai();
+  },
+  cek(s, el) {
+    if (!S.jalur) S.jalur = bacaJalur();
+    el.innerHTML = kpl(s) + `<div class="gk kanan"><div class="sisi"><p class="lead">${s.soal}</p><ol class="kol">${s.butir.map((q, i) => `<li class="kartu" style="display:flex;gap:.8em;align-items:center"><b class="hrf">${i + 1}</b><div style="flex:1;font-size:1.2em">${q.t}<div class="umpan ok" hidden style="font-size:.85em;margin-top:.3em"><b>${q.j}</b></div></div></li>`).join('')}</ol><div class="aksi"><button class="btn" data-m></button><button class="btn o" data-u>↺ Sembunyikan</button></div></div><div class="kartu layar"></div></div>`;
+    const w = $('.layar', el), jw = $$('.umpan', el), m = $('[data-m]', el); let k = 0;
+    const g = () => { jw.forEach((x, i) => x.hidden = i >= k);
+      if (k <= 3) { if (!$('.besar', w)) w.innerHTML = `<div class="besar" style="flex:1 1 0;min-height:0">${gelas(0)}</div><p class="lead tx" style="padding:.4em"></p>`; isiGelas(w, [.06, .34, .62, .92][k]); $('.tx', w).innerHTML = k ? 'Setiap jawaban yang benar menambah isi gelasmu.' : s.gelas; }
+      else { w.innerHTML = `<p class="lead" style="padding:.2em">Berapa jawabanmu yang benar? Tulis nama jalurmu di buku.</p><div class="kol3" style="flex:1 1 0;min-height:0">${JALUR.map((j, i) => `<div class="jl"><div class="gl">${gelas(j.isi)}</div><b>${j.b}</b><span style="font:800 1.4em var(--fd);color:var(--acc)">${j.n}</span><span class="soft" style="font-size:.9em">${s.jalur[i]}</span><div class="hitung" role="group" aria-label="Jumlah siswa jalur ${j.n}"><button class="btn o s" data-j="${i}" data-d="-1" aria-label="Kurangi">−</button><output>${S.jalur[i]}</output><button class="btn o s" data-j="${i}" data-d="1" aria-label="Tambah">+</button></div></div>`).join('')}</div>`;
+        $$('[data-j]', w).forEach(b => b.onclick = () => { const i = +b.dataset.j; S.jalur[i] = Math.max(0, S.jalur[i] + +b.dataset.d); $$('output', w)[i].textContent = S.jalur[i]; simpanJalur(); }); }
+      m.textContent = k < 3 ? `Buka jawaban nomor ${k + 1}` : 'Tentukan jalur'; m.disabled = k > 3; };
+    m.onclick = () => { k++; g(); }; $('[data-u]', el).onclick = () => { k = 0; w.innerHTML = ''; g(); }; g();
+  },
+  cerita(s, el) {
+    el.innerHTML = kpl(s) + `<div class="gk"><div class="kartu layar adegan"></div><div class="sisi"><ol class="kisah">${s.kisah.map(t => `<li>${t}</li>`).join('')}</ol><div class="tanya" hidden>${s.tanya}</div><div class="aksi"><button class="btn" data-m></button><button class="btn o" data-u>↺ Ulang cerita</button></div><div class="wt" hidden>${TIMER_HTML}</div></div></div>`;
+    const a = s.adegan($('.layar', el)), li = $$('.kisah li', el), m = $('[data-m]', el), n = li.length; let k = 0;
+    const g = () => { li.forEach((x, i) => { x.hidden = i > k; x.classList.toggle('kini', i === Math.min(k, n - 1)); }); const t = k >= n; $('.tanya', el).hidden = !t; $('.wt', el).hidden = !t; m.hidden = t; m.textContent = k === n - 1 ? 'Apa pertanyaannya?' : 'Lanjut cerita'; if (k < n) a.tampil(k); };
+    timer(el, s.detik || 60); m.onclick = () => { k++; g(); }; $('[data-u]', el).onclick = () => { k = 0; g(); }; g();
+  },
+  jembatan(s, el) {
+    el.innerHTML = kpl(s) + `<div class="gk3"><div class="kartu layar"><h3>Dunia nyata</h3><div class="svg dn"></div></div><div class="sisi"><p class="lead">${s.soal}</p><ol class="peta">${s.peta.map(p => `<li><span>${p[0]}</span><span aria-label="menjadi">→</span><b>${p[1]}</b></li>`).join('')}</ol><div class="aksi"><button class="btn" data-m></button><button class="btn o" data-u>↺</button></div><div class="umpan an" hidden><b>Kita menganggap:</b> ${s.anggap}</div></div><div class="kartu layar"><h3>Model matematika</h3><div class="md svg"></div></div></div>`;
+    s.adegan($('.dn', el)); bukaBertahap(el, '.peta li', $('[data-m]', el), $('[data-u]', el), 'Ubah ke matematika');
+    const g = () => { const k = $$('.peta li', el).filter(x => !x.hidden).length; s.model($('.md', el), k); $('.an', el).hidden = k < s.peta.length; };
+    ['[data-m]', '[data-u]'].forEach(q => $(q, el).addEventListener('click', g)); g();
+  },
+  variasi(s, el) {
+    el.innerHTML = kpl(s) + `<p class="lead">${s.soal}</p><ol class="vr">${s.butir.map(b => `<li><span class="q">${b.q}</span><span>${b.u}</span><span class="j"><button class="btn o s">Cek jawaban</button><span hidden>${b.j}</span></span></li>`).join('')}</ol><div class="aksi"><button class="btn" data-m></button><button class="btn o" data-u>↺ Ulangi</button><button class="btn o" data-t>Apa yang tetap?</button></div><div class="umpan ok tm" hidden><b>Yang tetap:</b> ${s.tetap}</div>`;
+    const li = $$('.vr li', el), tutup = () => { li.forEach((x, i) => { $('.j button', x).hidden = !i; $('.j span', x).hidden = !!i; }); $('.tm', el).hidden = true; };
+    li.forEach(x => { $('.j button', x).onclick = e => { e.target.hidden = true; $('.j span', x).hidden = false; }; });
+    bukaBertahap(el, '.vr li', $('[data-m]', el), $('[data-u]', el), 'Ubah soalnya', 1); $('[data-u]', el).addEventListener('click', tutup); $('[data-t]', el).onclick = () => { $('.tm', el).hidden = false; }; tutup();
+  },
+  jalur(s, el) {
+    if (!S.jalur) S.jalur = bacaJalur();
+    el.innerHTML = kpl(s) + `<div class="aksi"><p class="lead" style="flex:1 1 20em">${s.soal}</p>${TIMER_HTML}<button class="btn o" data-b>Soal baru</button></div><div class="kol3">${JALUR.map((j, i) => `<section class="kartu jk"><header><div class="gl">${gelas(j.isi)}</div><div><b>${j.n}</b><br><span class="soft jm"></span></div><div class="aksi"><button class="btn o s" data-p="${i}">Petunjuk</button><button class="btn o s" data-k="${i}">Jawaban</button></div></header><p class="soft">${s.tugas[i]}</p><ol></ol></section>`).join('')}</div>`;
+    const kl = $$('.jk', el); timer(el, s.durasi);
+    const isi = () => kl.forEach((x, i) => { const pool = acak(BANK.filter(b => b.level === i + 1 && b.tipe === 'gen' && !b.gambarPerlu)), q = []; for (let n = 0; n < s.banyak[i]; n++) { let c, aman = 0; do { c = buatSoal(pool[n % pool.length]).mentah; } while (q.some(z => z.soal === c.soal) && ++aman < 20); q.push(c); }
+      $('ol', x).innerHTML = q.map(z => `<li>${z.soal.replace(/ Nilai x adalah …$/, '')}<small class="pt" hidden>${z.petunjuk[0]}</small><small class="kj" hidden>${z.langkah.join('<br>')}</small></li>`).join(''); });
+    $$('[data-p],[data-k]', el).forEach(b => b.onclick = () => { const t = $$(b.dataset.p ? '.pt' : '.kj', b.closest('.jk')), buka = t[0].hidden; t.forEach(x => x.hidden = !buka); });
+    $('[data-b]', el).onclick = isi; isi();
+    const g = () => kl.forEach((x, i) => { $('.jm', x).textContent = S.jalur[i] ? S.jalur[i] + ' siswa' : JALUR[i].b; }); g(); return { onShow: g };
+  },
+  cara(s, el) {
+    el.innerHTML = kpl(s) + `<p class="lead">${s.soal}</p><div class="kol3" style="grid-template-columns:${innerWidth > 900 ? `repeat(${s.cara.length},minmax(0,1fr))` : '1fr'}">${s.cara.map((c, i) => `<section class="kartu cara tutup"><div class="aksi"><h3 style="flex:1">Cara ${i + 1}: ${c.n}</h3><button class="btn o s" aria-expanded="false">Buka</button></div><div class="isi"></div><p class="soft ket">${c.ket}</p></section>`).join('')}</div><div class="aksi"><button class="btn o" data-t>Cara mana yang kamu pilih?</button></div><div class="umpan tm" hidden><b>${s.banding[0]}</b> ${s.banding[1]}</div>`;
+    $$('.cara', el).forEach((x, i) => { $('.isi', x).innerHTML = s.cara[i].g(); $('button', x).onclick = e => { const t = x.classList.toggle('tutup'); e.target.textContent = t ? 'Buka' : 'Tutup'; e.target.setAttribute('aria-expanded', !t); }; });
+    $('[data-t]', el).onclick = () => { $('.tm', el).hidden = false; };
   }
 };
 
@@ -797,11 +952,12 @@ function simpanPosisi(i) {
   if (!PAPAN_KELAS) return;
   try { localStorage.setItem(`papan-posisi:${PAPAN_KELAS}:${PAPAN_ID}`, JSON.stringify({ slide: i + 1, daftar: SLIDES.map(s => polos(s.judul || '')), waktu: Date.now() })); } catch (e) { toast('Posisi slide tidak tersimpan.'); }
 }
-if (PAPAN_KELAS) { $('#b-akhiri').hidden = false; $('#b-akhiri').href = '../ruang-guru.html#tutup=' + encodeURIComponent(PAPAN_KELAS); }
+if (PAPAN_KELAS) { document.body.classList.add('kelas'); $('#b-akhiri').hidden = false; $('#b-akhiri').href = '../ruang-guru.html#tutup=' + encodeURIComponent(PAPAN_KELAS); }
 let AWAL_RENCANA = 0;                                                      // detik rencana pada slide pembuka pertemuan ini
 
 /* ---------- Jam pelajaran: hitung mundur total alokasi, dibandingkan dengan rencana tiap slide ---------- */
 const TOTAL_MENIT = CONFIG.jp * CONFIG.menitJP, TOTAL_DETIK = TOTAL_MENIT * 60;
+const RENCANA_MENIT = CONFIG.pertemuan * TOTAL_MENIT;                        // seluruh pertemuan
 const RENCANA = (() => { let t = 0; return SLIDES.map(s => { const a = t; t += (s.waktu || 0) * 60; return [a, t]; }); })();
 const JUMLAH_DETIK = RENCANA[RENCANA.length - 1][1];
 const JAM = { dasar: 0, mulai: null, id: null, tanda: new Set() };          // dasar: ms terkumpul saat dijeda; mulai: Date.now() saat berjalan
@@ -810,27 +966,27 @@ const terpakai = () => (JAM.dasar + (JAM.mulai !== null ? Date.now() - JAM.mulai
 function tampilJam() {
   const e = terpakai(), sisa = TOTAL_DETIK - e, ada = JAM.mulai !== null || JAM.dasar > 0, [a, b] = RENCANA[S.aktif].map(v => v - AWAL_RENCANA), w = $('#jam-sisa'), c = $('#jam-jadwal');
   w.textContent = mmss(sisa); w.classList.toggle('habis', sisa <= 0);
-  $('#mk').style.left = Math.min(100, (e + AWAL_RENCANA) / TOTAL_DETIK * 100) + '%'; $('#mk').hidden = !ada;
-  let t = '', k = ''; c.hidden = !ada;
+  $('#mk').style.left = Math.min(100, (e + AWAL_RENCANA) / JUMLAH_DETIK * 100) + '%'; $('#mk').hidden = !ada;
+  let t = '', k = ''; c.hidden = !ada; $('#jam-slide').hidden = ada;
   if (ada && e < a) t = 'Lebih cepat ' + mmss(a - e) + '';
   else if (ada && e > b) { t = '⚠ Terlambat ' + mmss(e - b); k = ' tl'; }
   else if (ada) { t = '✓ Sisa slide ' + mmss(b - e); k = ' ok'; }
   c.textContent = t; c.className = 'cw' + k;
   if (JAM.mulai !== null) [[600, 'Sisa 10 menit.'], [300, 'Sisa 5 menit.'], [0, 'Waktu pelajaran habis.']].forEach(([m, pesan]) => { if (sisa <= m && !JAM.tanda.has(m)) { JAM.tanda.add(m); toast(pesan); say(pesan); } });
 }
-function infoSlide(i) { const s = SLIDES[i], [a, b] = RENCANA[i]; $('#jam-slide').textContent = `${s.waktu || 0} menit`; tampilJam(); }
-function infoKet() { const sel = JUMLAH_DETIK - TOTAL_DETIK; $('#jam-ket').hidden = !sel; $('#jam-ket').textContent = `dari ${TOTAL_MENIT} menit (${CONFIG.jp} JP)` + (sel ? ` · ⚠ jumlah waktu slide ${JUMLAH_DETIK / 60} menit, cek Panel guru` : ''); }
+function infoSlide(i) { const s = SLIDES[i], [a, b] = RENCANA[i]; $('#jam-slide').textContent = s.waktu ? `${s.waktu} menit` : 'Tambahan'; tampilJam(); }
+function infoKet() { const sel = JUMLAH_DETIK - RENCANA_MENIT * 60; $('#jam-ket').hidden = !sel; $('#jam-ket').textContent = `dari ${TOTAL_MENIT} menit (${CONFIG.jp} JP)` + (sel ? ` · ⚠ jumlah waktu slide ${JUMLAH_DETIK / 60} menit, cek Panel guru` : ''); }
 function labelJam() { const jalan = JAM.mulai !== null; $('#b-jam').textContent = jalan ? 'Jeda jam' : (JAM.dasar > 0 ? 'Lanjut jam' : 'Mulai jam'); }
 function jamToggle() {
   if (JAM.mulai !== null) { JAM.dasar += Date.now() - JAM.mulai; JAM.mulai = null; clearInterval(JAM.id); JAM.id = null; }
-  else { JAM.mulai = Date.now(); JAM.id = setInterval(tampilJam, 500); }
+  else { if (!JAM.dasar) AWAL_RENCANA = RENCANA[S.aktif][0]; JAM.mulai = Date.now(); JAM.id = setInterval(tampilJam, 500); }
   labelJam(); tampilJam();
 }
 function jamReset() { clearInterval(JAM.id); JAM.id = null; JAM.dasar = 0; JAM.mulai = null; JAM.tanda.clear(); labelJam(); tampilJam(); }
 function isiRencana() {
-  const sel = JUMLAH_DETIK - TOTAL_DETIK;
-  $('#wkt-ket').textContent = sel === 0 ? `Jumlah waktu slide ${JUMLAH_DETIK / 60} menit, tepat sama dengan ${CONFIG.jp} JP x ${CONFIG.menitJP} menit = ${TOTAL_MENIT} menit.`
-    : `⚠ Jumlah waktu slide ${JUMLAH_DETIK / 60} menit, ${sel > 0 ? 'lebih' : 'kurang'} ${Math.abs(sel) / 60} menit dari ${TOTAL_MENIT} menit. Ubah nilai waktu pada SLIDES.`;
+  const sel = JUMLAH_DETIK - RENCANA_MENIT * 60;
+  $('#wkt-ket').textContent = sel === 0 ? `Jumlah waktu slide ${JUMLAH_DETIK / 60} menit, tepat sama dengan ${CONFIG.pertemuan} pertemuan x ${CONFIG.jp} JP x ${CONFIG.menitJP} menit.`
+    : `⚠ Jumlah waktu slide ${JUMLAH_DETIK / 60} menit, ${sel > 0 ? 'lebih' : 'kurang'} ${Math.abs(sel) / 60} menit dari ${RENCANA_MENIT} menit. Ubah nilai waktu pada SLIDES.`;
   $('#wkt-tab').innerHTML = '<thead><tr><th scope="col">No</th><th scope="col">Tahap</th><th scope="col">Slide</th><th scope="col">Menit</th><th scope="col">Rencana (menit ke-)</th></tr></thead><tbody>'
     + SLIDES.map((s, i) => `<tr${i === S.aktif ? ' aria-current="true"' : ''}><td>${i + 1}</td><td>${esc(s.label || s.tipe)}</td><td>${esc(polos(s.judul || ''))}</td><td>${s.waktu || 0}</td><td>${RENCANA[i][0] / 60} sampai ${RENCANA[i][1] / 60}</td></tr>`).join('') + '</tbody>';
 }
@@ -840,6 +996,10 @@ $('#b-jam').onclick = jamToggle;
 
 /* ---------- Navigasi ---------- */
 const stage = $('#stage'), ONSHOW = [];
+/* Pita tahap: Buka, Niteni, Nirokke, Nambahi, Tutup. Lebarnya sebanding dengan waktu; ketuk untuk melompat. */
+const TAHAP = [...new Set(SLIDES.filter(s => s.waktu).map(s => s.n))].map(n => { const a = SLIDES.findIndex(s => s.n === n), z = SLIDES.findLastIndex(s => s.n === n && s.waktu); return { n, a, z, t0: RENCANA[a][0], t1: RENCANA[z][1] }; });
+function pasangTahap() { const pb = $('#pb'); TAHAP.forEach((t, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'tahap'; b.style.flexGrow = t.t1 - t.t0; b.innerHTML = `<i></i><span>${t.n}</span>`; b.onclick = () => go(t.a); pb.insertBefore(b, $('#mk')); }); }
+function tampilTahap(i) { $$('.tahap').forEach((b, k) => { const t = TAHAP[k], isi = i > t.z ? 1 : i < t.a ? 0 : (RENCANA[i][1] - t.t0) / (t.t1 - t.t0); $('i', b).style.width = isi * 100 + '%'; b.setAttribute('aria-current', i >= t.a && i <= t.z); }); }
 function renderSemua() {
   TIM.forEach(clearInterval); TIM.clear(); stage.innerHTML = ''; ONSHOW.length = 0;
   SLIDES.forEach((s, i) => { const el = document.createElement('section'); el.className = 'slide'; el.dataset.tipe = s.tipe; el.hidden = true; el.setAttribute('aria-label', `Slide ${i + 1}: ${polos(s.judul || '')}`);
@@ -849,7 +1009,7 @@ function resetSemua() { Object.assign(S, { xp: 0, streak: 0, badges: [], skor: {
 function go(i) {
   i = Math.max(0, Math.min(SLIDES.length - 1, i)); const els = $$('.slide', stage); els.forEach((e, j) => e.hidden = j !== i);
   els[i].classList.remove('in'); void els[i].offsetWidth; els[i].classList.add('in'); stage.scrollTop = 0; S.aktif = i; simpanPosisi(i); jadwalPas(); if (ONSHOW[i].onShow) ONSHOW[i].onShow();
-  $('#cnt').textContent = `${i + 1} / ${SLIDES.length}`; $('#bar').style.width = Math.min(100, RENCANA[i][1] / TOTAL_DETIK * 100) + '%'; infoSlide(i); $('#pb').setAttribute('aria-valuenow', i + 1);
+  $('#cnt').textContent = `${SLIDES[i].p ? 'Pertemuan ' + SLIDES[i].p + ' · ' : ''}${i + 1} / ${SLIDES.length}`; tampilTahap(i); infoSlide(i); 
   $('#b-prev').disabled = i === 0; $('#b-next').disabled = i === SLIDES.length - 1; say(`Slide ${i + 1} dari ${SLIDES.length}: ${polos(SLIDES[i].judul || '')}`);
   try { history.replaceState(null, '', '#' + (i + 1)); } catch (e) { /* pratinjau tersandbox: navigasi tetap jalan */ }
 }
@@ -858,8 +1018,8 @@ const penuh = () => { try { const p = document.fullscreenElement ? document.exit
 
 /* ---------- Dialog menu & panel guru ---------- */
 const dm = $('#dm'), dg = $('#dg');
-function bukaMenu() { const tot = SLIDES.reduce((a, s) => a + (s.waktu || 0), 0); $('#mt').textContent = tot ? `Alur ${tot} menit dari ${TOTAL_MENIT} menit (${CONFIG.jp} JP)` + (tot === TOTAL_MENIT ? '' : ' · ⚠ tidak sama') : '';
-  $('#mg').innerHTML = SLIDES.map((s, i) => `<button type="button" data-ke="${i}" ${i === S.aktif ? 'aria-current="true"' : ''}><small>${i + 1} · ${s.label || s.tipe}${s.waktu ? ' · ' + s.waktu + ' mnt (menit ' + RENCANA[i][0] / 60 + ' sampai ' + RENCANA[i][1] / 60 + ')' : ''}</small>${esc(polos(s.judul || ''))}</button>`).join(''); dm.showModal(); }
+function bukaMenu() { const tot = SLIDES.reduce((a, s) => a + (s.waktu || 0), 0); $('#mt').textContent = tot ? `Alur ${tot} menit dari ${RENCANA_MENIT} menit (${CONFIG.pertemuan} x ${CONFIG.jp} JP)` + (tot === RENCANA_MENIT ? '' : ' · ⚠ tidak sama') : '';
+  $('#mg').innerHTML = SLIDES.map((s, i) => `<button type="button" data-ke="${i}" ${i === S.aktif ? 'aria-current="true"' : ''}><small>${i + 1} · ${s.n}${s.p ? ' · Pertemuan ' + s.p : ''} · ${s.label || s.tipe}${s.waktu ? ' · ' + s.waktu + ' mnt' : ''}</small>${esc(polos(s.judul || ''))}</button>`).join(''); dm.showModal(); }
 function tabGuru(n) { $$('[data-tab]', dg).forEach(b => b.setAttribute('aria-selected', b.dataset.tab === n)); $$('[data-p]', dg).forEach(p => p.hidden = p.dataset.p !== n); }
 function bukaGuru(n = 'alat') { const s = SLIDES[S.aktif]; $('#cat-meta').textContent = `Slide ${S.aktif + 1} · ${s.label || s.tipe}${s.waktu ? ' · sekitar ' + s.waktu + ' menit' : ''}`; $('#cat-isi').textContent = s.catatan || 'Belum ada catatan untuk slide ini.';
   const per = l => BANK.filter(b => b.level === l).length; $('#kisi').textContent = `Bank soal: Level 1 = ${per(1)} butir, Level 2 = ${per(2)}, Level 3 = ${per(3)}. Total ${BANK.length} butir (soal bertipe gen menghasilkan angka baru setiap kali).`; isiRencana(); tabGuru(n); if (!dg.open) dg.showModal(); }
@@ -907,10 +1067,14 @@ stage.addEventListener('touchend', e => { if (!tx) return; const dx = e.changedT
 /* ---------- Mulai ---------- */
 document.documentElement.dataset.jenjang = CONFIG.jenjang; $('#o-jenjang').value = CONFIG.jenjang;
 document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-$('#brand').textContent = `${CONFIG.judul} · ${CONFIG.mapel} ${CONFIG.kelas}`; document.title = `${polos(CONFIG.judul)} — ${CONFIG.mapel} · ${CONFIG.sekolah}`;
-$('#pb').setAttribute('aria-valuemin', 1); $('#pb').setAttribute('aria-valuemax', SLIDES.length);
-renderSemua(); hud(); labelJam(); infoKet();
-const awal = parseInt(location.hash.slice(1), 10); if (PAPAN_KELAS && awal > 1 && awal <= SLIDES.length) AWAL_RENCANA = RENCANA[awal - 1][0];
+if (location.protocol === 'file:') $('#b-rumah').href = '../index.html';
+$('#brand').textContent = `${CONFIG.singkat} · ${CONFIG.mapel} ${CONFIG.kelas}`; document.title = `${polos(CONFIG.judul)} — ${CONFIG.mapel} · ${CONFIG.sekolah}`;
+pasangTahap(); renderSemua(); hud(); labelJam(); infoKet();
+let awal = parseInt(location.hash.slice(1), 10);
+if (PAPAN_KELAS && awal > 1) try {                                          // susunan slide berubah: cari judul yang sama
+  const p = JSON.parse(localStorage.getItem(`papan-posisi:${PAPAN_KELAS}:${PAPAN_ID}`)), t = p && p.daftar[awal - 1], j = SLIDES.map(s => polos(s.judul || ''));
+  if (t && j[awal - 1] !== t && j.includes(t)) awal = j.indexOf(t) + 1;
+} catch (e) { /* tidak ada catatan posisi */ }
 go(Number.isNaN(awal) ? 0 : awal - 1);
 </script>
 </body>

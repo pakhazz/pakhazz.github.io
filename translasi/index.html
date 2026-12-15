@@ -50,7 +50,7 @@ header.top{flex-wrap:wrap}
 .bar{position:relative;height:8px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
 main{position:relative;min-height:0;overflow-y:auto}
 .slide{max-width:1640px;margin:0 auto;padding:clamp(12px,2.5vh,32px) 6px 28px;display:flex;flex-direction:column;gap:.9em;min-height:100%;justify-content:center}
-.slide.in{animation:in .35s ease both}@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.slide.in{animation:in .35s ease both}@keyframes in{from{opacity:0}to{opacity:1}}
 .eb{font:600 .78em var(--f);letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
 .kartu{background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:.9em 1.1em}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:1em;align-items:start}
@@ -112,8 +112,63 @@ svg.bk{display:block;width:100%;height:auto;max-height:max(300px,calc(100dvh - 4
 .cw.ok{background:var(--okw);border-color:var(--ok);color:var(--ok)}.cw.tl{background:var(--badw);border-color:var(--bad);color:var(--bad)}
 .bar b{position:absolute;top:0;bottom:0;left:0;width:4px;margin-left:-2px;background:var(--gold);transition:left .5s linear}
 dialog table [aria-current=true]{background:var(--accw)}
-@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition:none!important}}
 @media(max-width:640px){.lbl{display:none}}
+/* ===== Tata letak presentasi: ukuran huruf mengikuti layar, judul selalu di tempat yang sama, gambar mengisi tinggi slide ===== */
+@font-face{font-family:"Bricolage Grotesque";src:url(../font-judul.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Lexend";src:url(../font-isi.woff2) format("woff2");font-weight:100 900;font-display:swap}
+.gk,.gk.kanan{display:grid;grid-template-columns:minmax(0,1fr);gap:1em}
+@media(min-width:901px){
+  :root{--dasar-huruf:clamp(15px,min(1.5vw,2.67vh),40px)}body{font-size:var(--dasar-huruf)}
+  #app{grid-template-rows:auto auto minmax(0,1fr) auto;padding-inline:1.6em}
+  header.top{flex-wrap:nowrap;padding:.4em 0}.tools{flex-wrap:nowrap}.brand{flex:1 1 0}
+  footer.nav{padding:.4em 0 .5em}
+  .slide{max-width:none;height:100%;min-height:0;padding:calc(var(--dasar-huruf)*.7) 0 .2em;gap:calc(var(--dasar-huruf)*.65);justify-content:flex-start}
+  .slide>*{flex:none}
+  .kepala{font-size:var(--dasar-huruf)}
+  .slide[data-tipe=judul]{justify-content:center}
+  .gk,.gk.kanan{flex:1 1 0!important;min-height:0;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:1.2em;align-items:stretch}
+  .gk.kanan{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+  .sisi{min-height:0;overflow-y:auto;scrollbar-width:thin}
+  .layar{min-height:0;padding:.5em}
+  .layar>svg,.layar .svg,.layar .svg>svg{flex:1 1 0;min-height:0;width:100%;height:100%;max-height:none!important;max-width:none!important}
+  .penuh{flex:1 1 0!important;min-height:0}
+}
+.btn{min-height:2.2em}.btn.s{min-height:1.9em}.chip{min-height:2em}
+.slide .lead{max-width:none;text-wrap:pretty}
+header.top .jam{flex:none;margin:0;padding:0;border:0;background:none;flex-wrap:nowrap}.jam-sisa{font-size:1.4em}
+.sisi{display:flex;flex-direction:column;gap:.65em}.sisi>*{flex:none}.sisi .lead{font-size:1.08em}
+.layar{display:flex;flex-direction:column;text-align:center}.layar .svg{display:flex;flex-direction:column}
+.cap{font-size:.88em;color:var(--soft);padding-top:.2em}
+svg.bk text{font-size:14px}svg.bk .nm{font-size:17px}
+/* benda yang bisa digeser */
+[data-geser]{cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;outline:none}
+[data-geser].pegang{cursor:grabbing}.bay{transition:transform .16s ease-out}.bay.jalan{transition:transform 1.1s ease-in-out}
+.bay .kena{fill:transparent;stroke:transparent}
+[data-geser]:hover .sorot,[data-geser]:focus-visible .sorot{stroke:var(--gold);stroke-width:5}
+/* slide teks */
+.slide[data-tipe=materi] .kol{flex:1 1 0;grid-auto-rows:minmax(0,1fr);max-height:22em}.slide[data-tipe=materi] .kartu{display:flex;align-items:center;gap:1em;font-size:1.3em}
+.slide[data-tipe=flipcard] .grid2{flex:1 1 0;min-height:0;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);align-items:stretch}
+.flip b{font-size:1.55em}.flip span{font-size:1.05em}
+.slide[data-tipe=benar-salah] .kol{flex:1 1 0;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(min-content,1fr);gap:.8em}.slide[data-tipe=benar-salah] .kartu p{font-size:1.15em}
+.slide[data-tipe=kuis] .sq,.slide[data-tipe=latihan] .sq{font-size:1.35em}.slide[data-tipe=kuis] .opsis{grid-template-columns:1fr 1fr}.slide[data-tipe=kuis] .opsi{font-size:1.15em}
+.slide[data-tipe=konsep] .kartu{font-size:1.12em;line-height:1.65}
+.slide[data-tipe=konsep] .formula{margin:.35em 0}
+.slide .gbr svg{max-height:34vh}.slide[data-tipe=lkpd] .gbr svg{max-height:42vh}
+.bay.nol text:not(.nm){display:none}
+.slide[data-tipe=tinjau] .umpan,.slide[data-tipe=tinjau] .soft{font-size:1.05em}.slide[data-tipe=benar-salah] .btn{font-size:1.1em}.slide[data-tipe=benar-salah] .kartu{display:flex;flex-direction:column;justify-content:center}
+.slide[data-tipe=pasangkan] .opsi{font-size:1.25em}
+.rb button{white-space:nowrap}.pasang{grid-template-columns:1fr 1fr}
+.nilai{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:1em;align-items:center}
+@media(max-width:900px){.slide[data-tipe=flipcard] .grid2,.slide[data-tipe=benar-salah] .kol,.slide[data-tipe=kuis] .opsis,.nilai{grid-template-columns:1fr}.layar svg{max-height:70vh}header.top .jam{flex-wrap:wrap}}
+/* neraca */
+.pers{display:grid;grid-template-columns:1fr auto 1fr;gap:.6em;align-items:baseline;font:800 calc(var(--dasar-huruf)*1.9)/1.2 var(--fd);font-variant-numeric:tabular-nums}
+.pers b{min-width:1.4em;border-radius:.3em;background:var(--okw);color:var(--ok)}.pers.miring b{background:var(--badw);color:var(--bad)}
+.palang,.piring{transition:transform .5s cubic-bezier(.3,1.3,.5,1)}.brg{transition:transform .28s ease-out}.brg.pegang{transition:none}
+.brg:hover .sorot,.brg:focus-visible .sorot{stroke-width:3.5}
+.riw{margin:0;padding:0;list-style:none;display:grid;gap:.15em}.riw li{display:grid;grid-template-columns:1fr auto 1fr;gap:.5em;font:700 1.15em var(--fd);font-variant-numeric:tabular-nums}.riw li>:first-child{text-align:right}
+.papan-p{display:grid;grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr) auto;gap:.5em .7em;align-content:center;align-items:center;flex:1;font:800 clamp(1.2em,2.6vw,2.4em)/1.25 var(--fd);font-variant-numeric:tabular-nums}
+.papan-p .ki{text-align:right}.papan-p .ka{text-align:left}.papan-p .op{font-size:.62em;color:var(--acc);background:var(--accw);border-radius:.4em;padding:.2em .6em}.papan-p .akhir{color:var(--ok)}.papan-p .cek{font-size:.62em;color:var(--ok)}
 /* ---- LKPD: tidak tampil di layar, hanya saat dicetak ---- */
 #lkpd{display:none}
 @page{size:A4;margin:11mm}
@@ -135,6 +190,13 @@ dialog table [aria-current=true]{background:var(--accw)}
 <div id="app">
   <header class="top">
     <span class="brand" id="brand"></span>
+  <div class="jam" id="jam" role="group" aria-label="Waktu pelajaran">
+    <button class="btn s" id="b-jam" aria-label="Mulai atau jeda jam pelajaran (tombol J)">Mulai jam</button>
+    <span class="jam-sisa" id="jam-sisa" role="timer">00:00</span>
+    <span class="jam-ket soft" id="jam-ket"></span>
+    <span class="cw" id="jam-slide" title="Rencana waktu slide ini"></span>
+    <span class="cw" id="jam-jadwal"></span>
+  </div>
     <div class="tools">
       <div class="hud" aria-label="Poin"><span title="Poin XP">⭐ <b id="xp">0</b> XP</span><span title="Benar beruntun">🔥 <b id="str">0</b></span></div>
       <a class="btn s" id="b-akhiri" href="#" hidden style="text-decoration:none">✓ Akhiri pertemuan</a>
@@ -144,13 +206,6 @@ dialog table [aria-current=true]{background:var(--accw)}
       <button class="btn s" id="b-penuh" aria-label="Layar penuh">⤢</button>
     </div>
   </header>
-  <div class="jam" id="jam" role="group" aria-label="Waktu pelajaran">
-    <button class="btn s" id="b-jam" aria-label="Mulai atau jeda jam pelajaran (tombol J)">Mulai jam</button>
-    <span class="jam-sisa" id="jam-sisa" role="timer">00:00</span>
-    <span class="jam-ket soft" id="jam-ket"></span>
-    <span class="cw" id="jam-slide"></span>
-    <span class="cw" id="jam-jadwal"></span>
-  </div>
   <div class="bar" role="progressbar" aria-label="Kemajuan menurut rencana waktu" id="pb"><i id="bar"></i><b id="mk" aria-hidden="true" hidden></b></div>
   <main id="stage" tabindex="-1"></main>
   <footer class="nav">
@@ -336,7 +391,8 @@ function denah() {
 
 const A0 = [-3, 2], SEG = [[1, 1], [4, 1], [1, 4]];
 const SLIDES = [
-  { tipe: 'judul', waktu: 5, judul: CONFIG.judul, sub: 'Setiap hari kita berpindah dari satu gedung ke gedung lain. Hari ini kita menuliskan perpindahan itu dengan matematika.',
+  { tipe: 'judul', waktu: 5, judul: CONFIG.judul,
+    pasang: w => papanGeser(w, { P: [[-7, -6], [-3, -6], [-7, -1]], nama: ['A', 'B', 'C'], a: 6, b: 4, batas: [-3, 13, -2, 9], cap: 'Geser segitiga hijau itu.' }), sub: 'Setiap hari kita berpindah dari satu gedung ke gedung lain. Hari ini kita menuliskan perpindahan itu dengan matematika.',
     catatan: 'Pendahuluan (5 menit). Tekan Mulai jam saat pelajaran dimulai. Salam, doa, lalu ajak murid menarik napas dalam-dalam 1 sampai 2 menit. Ice breaking clue panas dan dingin memakai nama daerah asal murid (di luar slide). Tanyakan: berapa langkah kalian berjalan dari asrama ke kelas ini?' },
 
   { tipe: 'materi', id: 'tujuan', waktu: 2, label: 'Tujuan', judul: 'Apa yang akan kamu capai hari ini?', penanda: 'TP',
@@ -346,17 +402,17 @@ const SLIDES = [
   { tipe: 'pemantik', id: 'pemantik', waktu: 5, label: 'Niteni · Situasi nyata', judul: 'Dari Gedung Utama ke Kamalia', detik: 60,
     soal: 'Pak Hazz pindah dari <b>Gedung Utama</b> ke <b>Gedung Kamalia</b> untuk mengajar jam berikutnya. Pada denah, pintu Gedung Utama di <b>U(−5, −2)</b> dan pintu Kamalia di <b>K(3, 2)</b>. Berapa satuan ia bergeser ke kanan, dan berapa satuan ke atas? Bisakah perpindahan itu ditulis dengan <b>satu pasang bilangan</b>?',
     petunjuk: ['Hitung kotak dari x = −5 sampai x = 3. Itu pergeseran mendatar.', 'Hitung kotak dari y = −2 sampai y = 2. Itu pergeseran tegak. Tulis keduanya sebagai (… , …).'],
-    gambar: denah(),
+    pasang: w => papanDenah(w, 'U', 'K'),
     catatan: 'Niteni (mengamati). Denah dan koordinatnya ilustrasi, bukan letak sebenarnya; perpustakaan sebenarnya di lantai 2 Gedung Utama. Posisi simbol bisa diubah di daftar TEMPAT. Beri 60 detik berpikir, lalu diskusi dengan teman sebelah. Kumpulkan dugaan: 8 ke kanan dan 4 ke atas, ditulis (8, 4). Jangan memberi istilah translasi dulu.' },
 
   { tipe: 'simulasi', id: 'eks1', waktu: 6, label: 'Niteni · Eksplorasi 1', judul: 'Ke mana titik P berpindah?',
-    soal: 'Titik <b>P(−3, 2)</b> digeser oleh T(a, b). Pilih nilai a dan b. <b>Tebak dulu</b> koordinat P′, baru tekan <b>Cek tebakan</b>. Catat minimal 3 percobaan.', minCatat: 3, tebak: v => [A0[0] + v.a, A0[1] + v.b],
-    slider: [{ k: 'a', label: 'a (mendatar)', min: -4, max: 7, val: 3 }, { k: 'b', label: 'b (tegak)', min: -6, max: 4, val: 1 }],
+    soal: 'Titik <b>P(−3, 2)</b> digeser oleh T(a, b). Pilih a dan b, lalu <b>geser tanda “?”</b> ke tempat P′ menurut tebakanmu. Tekan <b>Cek tebakan</b>.', minCatat: 3, tebak: v => [A0[0] + v.a, A0[1] + v.b],
+    slider: [{ k: 'a', label: 'a (mendatar)', min: -6, max: 12, val: 3 }, { k: 'b', label: 'b (tegak)', min: -9, max: 5, val: 1 }],
     hasil: v => [['Titik awal', 'P' + koord(...A0)], ['Translasi', 'T' + koord(v.a, v.b)], ['Arah', arah(v.a, v.b)], ['Bayangan', 'P′' + koord(A0[0] + v.a, A0[1] + v.b)]],
     kolom: ['a', 'b', 'P', 'P′'], baris: v => [tanda(v.a), tanda(v.b), koord(...A0), koord(A0[0] + v.a, A0[1] + v.b)],
-    gambar: (v, tutup) => geserSVG([A0], v.a, v.b, ['P'], tutup),
+    pasang: (w, api) => papanTebak(w, A0, api),
     temuan: 'Titik (x, y) yang ditranslasi oleh T(a, b) berpindah ke (x + a, y + b). Nilai a positif berarti ke kanan, negatif ke kiri. Nilai b positif berarti ke atas, negatif ke bawah.',
-    catatan: 'Sistem among: murid menemukan aturan sendiri, guru menuntun dengan pertanyaan. Pancing: apa hubungan absis P dengan absis P′? Bagaimana kalau a negatif? Bayangan baru muncul setelah tombol Cek tebakan ditekan; beri waktu murid menulis tebakan di buku. Kotak tebakan boleh dikosongkan jika murid menjawab lisan.' },
+    catatan: 'Sistem among: murid menemukan aturan sendiri, guru menuntun dengan pertanyaan. Pancing: apa hubungan absis P dengan absis P′? Bagaimana kalau a negatif? Minta satu murid maju menggeser tanda tanya, murid lain menulis tebakan di buku. Bayangan baru muncul setelah tombol Cek tebakan ditekan. Kotak tebakan boleh dikosongkan jika murid menjawab lisan.' },
 
   { tipe: 'flipcard', id: 'istilah', waktu: 3, label: 'Istilah', judul: 'Kenali istilahnya',
     kartu: [{ d: 'Translasi', b: 'Pergeseran: setiap titik dipindahkan dengan jarak dan arah yang sama.' },
@@ -368,11 +424,11 @@ const SLIDES = [
     catatan: 'Minta murid menebak arti tiap istilah dari eksplorasi tadi sebelum kartu dibuka.' },
 
   { tipe: 'simulasi', id: 'eks2', waktu: 7, label: 'Niteni · Eksplorasi 2', judul: 'Apakah bentuk segitiga ikut berubah?',
-    soal: 'Segitiga <b>ABC</b> dengan A(1, 1), B(4, 1), C(1, 4) digeser oleh T(a, b). Amati bentuk, ukuran, dan arah hadap bayangannya. <b>Hitung petak</b> pada tiap sisi: bandingkan AB dengan A′B′, AC dengan A′C′, dan pergeseran mendatar serta tegak pada BC dengan B′C′. Catat minimal 3 percobaan.', minCatat: 3,
-    slider: [{ k: 'a2', label: 'a (mendatar)', min: -6, max: 4, val: -5 }, { k: 'b2', label: 'b (tegak)', min: -6, max: 2, val: -3 }],
+    soal: 'Segitiga <b>ABC</b> bisa dipindah ke mana saja. <b>Geser segitiga hijau</b> itu. <b>Hitung petak</b> pada tiap sisi: bandingkan AB dengan A′B′ dan AC dengan A′C′. Apa yang berubah, dan apa yang tetap? Catat minimal 3 posisi.', minCatat: 3,
+    slider: [{ k: 'a2', label: 'a (mendatar)', min: -10, max: 5, val: -5 }, { k: 'b2', label: 'b (tegak)', min: -8, max: 4, val: -3 }],
     hasil: v => { const Q = SEG.map(([x, y]) => koord(x + v.a2, y + v.b2)); return [['Translasi', 'T' + koord(v.a2, v.b2)], ['A′, B′, C′', Q.join(', ')]]; },
     kolom: ['a', 'b', 'A′', 'B′', 'C′'], baris: v => [tanda(v.a2), tanda(v.b2), ...SEG.map(([x, y]) => koord(x + v.a2, y + v.b2))],
-    gambar: v => geserSVG(SEG, v.a2, v.b2, ['A', 'B', 'C']),
+    pasang: (w, api) => { const p = papanGeser(w, { P: SEG, nama: ['A', 'B', 'C'], batas: [-10, 5, -8, 4], onGeser: (a2, b2) => api.ubah({ a2, b2 }) }); return { tandai() {}, perbarui: v => p.set(v.a2, v.b2) }; },
     temuan: 'Semua titik sudut bergeser dengan jarak dan arah yang sama. Bentuk, ukuran, dan arah hadap segitiga tidak berubah; yang berubah hanya letaknya.',
     catatan: 'Tanyakan: apakah ada titik sudut yang bergeser lebih jauh dari titik lain? Apakah segitiganya terbalik atau berputar? Bandingkan dengan pindah gedung: tubuh kita tidak berubah ukuran.' },
 
@@ -389,6 +445,7 @@ const SLIDES = [
     soal: 'Segitiga PQR dengan P(−2, 1), Q(1, 1), R(−1, 4) ditranslasi oleh <b>T(3, −2)</b>. Tentukan koordinat P′, Q′, dan R′.',
     langkah: [['Baca translasinya', 'T(3, −2): 3 satuan ke kanan dan 2 satuan ke bawah.'], ['P(−2, 1) → P′(−2 + 3, 1 + (−2)) = P′(1, −1)', 'Absis ditambah 3, ordinat ditambah −2.'], ['Q(1, 1) → Q′(4, −1)', '1 + 3 = 4 dan 1 − 2 = −1.'],
               ['R(−1, 4) → R′(2, 2)', '−1 + 3 = 2 dan 4 − 2 = 2.'], ['Periksa ketiga sisi', 'PQ dan P′Q′: 3 mendatar. PR dan P′R′: 1 ke kanan, 3 ke atas. QR dan Q′R′: 2 ke kiri, 3 ke atas. Ketiga sisi sama panjang, jadi bentuk dan ukurannya tetap.']],
+    coba: w => papanGeser(w, { P: [[-2, 1], [1, 1], [-1, 4]], nama: ['P', 'Q', 'R'], batas: [-8, 9, -9, 4], cap: 'Coba dulu: geser segitiga hijau ke posisi bayangannya, baru buka langkahnya.' }),
     gambar: k => bertahapSVG([[-2, 1], [1, 1], [-1, 4]], 3, -2, ['P', 'Q', 'R'], Math.max(0, Math.min(3, k - 1))),
     catatan: 'Niroke (menirukan): guru mencontohkan, murid menirukan di buku. Sebelum membuka tiap langkah, tanyakan langkah berikutnya dan alasannya. Langkah periksa sering dilewati; beri penekanan.' },
 
@@ -409,6 +466,7 @@ const SLIDES = [
   { tipe: 'langkah', id: 'garis', waktu: 3, label: 'Niroke · Garis', judul: 'Bagaimana kalau yang digeser sebuah garis?',
     soal: 'Garis <b>g</b> melalui <b>A(0, 1)</b> dan <b>B(2, 5)</b> ditranslasi oleh <b>T(3, −2)</b>. Di mana garis bayangannya?',
     langkah: [['Cukup geser dua titik', 'Sebuah garis ditentukan oleh dua titik.'], ['A(0, 1) → A′(3, −1)', '0 + 3 = 3 dan 1 − 2 = −1.'], ['B(2, 5) → B′(5, 3)', '2 + 3 = 5 dan 5 − 2 = 3.'], ['Tarik garis g′ melalui A′ dan B′', 'g′ sejajar g. Jika arah geserannya searah dengan garis, bayangannya berimpit dengan g.']],
+    coba: w => papanGeser(w, { P: [[0, 1], [2, 5]], nama: ['A', 'B'], batas: [-8, 8, -8, 3], cap: 'Coba dulu: geser garis hijau ke posisi bayangannya, baru buka langkahnya.' }),
     gambar: k => garisSVG(k),
     catatan: 'Sebelum membuka langkah 1, tanyakan: berapa titik yang perlu digeser untuk menggambar bayangan garis? Pancing: kapan g′ berimpit dengan g? Contohnya T(1, 2).' },
 
@@ -429,7 +487,7 @@ const SLIDES = [
   { tipe: 'tinjau', id: 'tinjau', waktu: 3, label: 'Tinjau kesalahan', judul: 'Belajar dari jawaban yang belum tepat',
     catatan: 'Slide ini menampilkan soal yang salah dari kuis, benar-salah, dan latihan. Beri apresiasi dulu, baru luruskan. Minta murid memilih satu kesalahan dan menjelaskan penyebabnya kepada teman.' },
 
-  { tipe: 'diskusi', id: 'tantangan', waktu: 7, label: 'Nambahi · Tantangan', judul: 'Rancang soal translasimu sendiri', durasi: 300,
+  { tipe: 'diskusi', id: 'tantangan', waktu: 7, label: 'Nambahi · Tantangan', judul: 'Rancang soal translasimu sendiri', durasi: 300, pasang: w => papanDenah(w, 'A', 'M'),
     soal: 'Pada denah ilustrasi, kamar asrama di <b>A(−6, 1)</b> dan masjid di <b>M(5, −4)</b>. Tentukan translasi dari A ke M. <b>Lalu rancang soalmu sendiri</b> dalam kelompok: pilih dua tempat di madrasah atau di daerah asal anggota kelompok, beri koordinat, dan tentukan translasinya. Tukarkan dengan kelompok lain.',
     langkah: ['Hitung translasi A ke M, lalu periksa hasilnya.', 'Rancang soal: tulis titik awal, titik tujuan, dan pertanyaannya.', 'Siapkan kuncinya, lalu tukarkan dengan kelompok lain.'],
     jawab: 'a = 5 − (−6) = 11 dan b = −4 − 1 = −5, jadi T(11, −5): 11 ke kanan dan 5 ke bawah. Periksa: (−6 + 11, 1 + (−5)) = (5, −4). Contoh rancangan: rumah di Kebumen di (−4, 0), alun-alun di (1, 2). Translasinya T(5, 2). Koordinat hanya ilustrasi; yang dinilai ketepatan hitungan dan kejelasan soal.',
@@ -575,7 +633,7 @@ function catatSalah(sumber, soal, jawab, benar, alasan) {          // bahan slid
   if (S.salah.length >= 40 || S.salah.some(x => x.soal === soal && String(x.jawab) === String(jawab))) return;
   S.salah.push({ sumber, soal, jawab, benar, alasan });
 }
-const kpl = s =>  `<div><p class="eb">${s.label || ''}</p><h2>${s.judul}</h2></div>`;
+const kpl = s =>  `<div class="kepala"><p class="eb">${s.label || ''}</p><h2>${s.judul}</h2></div>`;
 const tombol = (h, c = 'opsi') => { const b = document.createElement('button'); b.type = 'button'; b.className = c; b.innerHTML = `<span>${h}</span>`; return b; };
 
 function pilihan(w, q, cb) {
@@ -601,43 +659,124 @@ function bukaBertahap(root, item, btnMaju, btnUlang, label, awal = 0) {
   btnMaju.onclick = () => { if (k < it.length) { k++; g(); } }; if (btnUlang) btnUlang.onclick = () => { k = awal; g(); }; g();
 }
 
+/* ---------- Menggeser benda pada bidang berpetak: mouse, sentuhan, atau tombol panah ---------- */
+function seret(t, svg, u, ambil, geser) {
+  let p = null; t.setAttribute('data-geser', ''); t.setAttribute('role', 'button'); t.setAttribute('tabindex', '0');
+  t.addEventListener('pointerdown', e => { if (e.button !== 0) return; e.preventDefault(); t.focus({ preventScroll: true }); p = { x: e.clientX, y: e.clientY, s: svg.getScreenCTM().a * u, w: ambil() }; t.setPointerCapture(e.pointerId); t.classList.add('pegang'); });
+  t.addEventListener('pointermove', e => { if (p) geser(p.w[0] + Math.round((e.clientX - p.x) / p.s), p.w[1] - Math.round((e.clientY - p.y) / p.s)); });
+  t.addEventListener('lostpointercapture', () => { p = null; t.classList.remove('pegang'); });
+  t.addEventListener('keydown', e => { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key]; if (d) { e.preventDefault(); const w = ambil(); geser(w[0] + d[0], w[1] + d[1]); } });
+}
+const jepit = (v, r, s) => Math.max(r, Math.min(s, v));
+/* ---------- Pas layar: bila isi slide lebih tinggi dari layar, huruf slide itu dikecilkan bertahap ---------- */
+function pasLayar() {
+  const st = $('#stage'), el = $$('.slide', st)[S.aktif]; if (!el) return; el.style.fontSize = ''; if (innerWidth <= 900) return;
+  const besar = { materi: 1.1, konsep: 1.2, urutkan: 1.15, pasangkan: 1.2, kuis: 1.25, latihan: 1.25, tinjau: 1.2, refleksi: 1.2, rekap: 1.25, 'benar-salah': 1.1 }[el.dataset.tipe] || 1;
+  const lebih = () => [st, el, ...$$('.sisi,.layar,.flip,.penuh', el)].some(x => x.clientHeight && x.scrollHeight > x.clientHeight + 2);
+  let f = besar; el.style.fontSize = f + 'em'; while (f > .84 && lebih()) { f -= .03; el.style.fontSize = f + 'em'; }
+}
+let pasNanti = 0; const jadwalPas = () => { cancelAnimationFrame(pasNanti); pasNanti = requestAnimationFrame(pasLayar); };
+new MutationObserver(jadwalPas).observe($('#stage'), { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
+addEventListener('resize', jadwalPas); document.fonts?.ready.then(jadwalPas);
+
+/* ---------- Papan translasi: bangun hijau bisa digeser. o = { P, nama, a, b, batas:[amin,amax,bmin,bmax], garis, onGeser } ---------- */
+function papanGeser(w, o) {
+  const { P, nama } = o, [r1, r2, r3, r4] = o.batas, garis = P.length === 2; let a = o.a || 0, b = o.b || 0, H;
+  const ujung = h => { const [[x1, y1], [x2, y2]] = P, dx = x2 - x1, dy = y2 - y1; return [[x1 - 9 * dx, y1 - 9 * dy], [x2 + 9 * dx, y2 + 9 * dy]].map(([x, y]) => [h.X(x), h.Y(y)]); };
+  const ruas = (h, gaya, kls = '') => { const [p, q] = ujung(h); return `<line class="${kls}" x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" style="${gaya}"/>`; };
+  const svg = bidang(h => { H = h; const id = 'kl' + NSVG;
+    return `<defs><clipPath id="${id}"><rect x="${h.X(BIDANG.xmin)}" y="${h.Y(BIDANG.ymax)}" width="${h.u * (BIDANG.xmax - BIDANG.xmin)}" height="${h.u * (BIDANG.ymax - BIDANG.ymin)}"/></clipPath></defs><g clip-path="url(#${id})">`
+      + (garis ? ruas(h, 'stroke:currentColor;stroke-opacity:.6;stroke-width:2.5') : P.length > 2 ? `<polygon points="${pts(h, P)}" style="fill:var(--line);fill-opacity:.45;stroke:currentColor;stroke-opacity:.6;stroke-width:2;stroke-dasharray:5 4"/>` : '')
+      + P.map(([x, y]) => `<line class="pn" x1="${h.X(x)}" y1="${h.Y(y)}" style="stroke:var(--gold);stroke-width:2.2;stroke-dasharray:4 3" marker-end="${h.mk}"/>`).join('')
+      + P.map(([x, y], i) => titik(h, x, y, nama[i], 'var(--soft)')).join('')
+      + `<g class="bay" aria-label="Bayangan ${nama.join('')}. Geser dengan tombol panah.">`
+      + (garis ? ruas(h, 'stroke:transparent;stroke-width:30') + ruas(h, 'stroke:var(--acc);stroke-width:3.5', 'sorot') : P.length > 2 ? `<polygon class="sorot" points="${pts(h, P)}" style="fill:var(--acc);fill-opacity:.4" stroke="var(--acc)" stroke-width="3"/>` : '')
+      + P.map(([x, y], i) => titik(h, x, y, nama[i] + '′')).join('') + '</g></g>'; }, 'Bidang Kartesius dengan bangun yang bisa digeser');
+  w.innerHTML = svg + (o.cap ? `<p class="cap">${o.cap}</p>` : '');
+  const s = $('svg', w), bay = $('.bay', w), pn = $$('.pn', w);
+  const set = (x, y) => { a = jepit(x, r1, r2); b = jepit(y, r3, r4); bay.style.transform = `translate(${a * H.u}px,${-b * H.u}px)`;
+    bay.classList.toggle('nol', !a && !b); pn.forEach((l, i) => { l.setAttribute('x2', H.X(P[i][0] + a)); l.setAttribute('y2', H.Y(P[i][1] + b)); l.style.display = a || b ? '' : 'none'; }); };
+  seret(bay, s, H.u, () => [a, b], (x, y) => { const p = a, q = b; set(x, y); if ((p !== a || q !== b) && o.onGeser) o.onGeser(a, b); });
+  set(a, b); return { set };
+}
+/* Papan tebakan: penanda "?" digeser ke posisi tebakan, lalu P′ berjalan dari P saat tebakan dicek. */
+function papanTebak(w, [px, py], api) {
+  const PARKIR = [-9, -7]; let H, g = PARKIR, v = { a: 0, b: 0 }, buka = false;
+  w.innerHTML = bidang(h => { H = h; return `<line class="pn" x1="${h.X(px)}" y1="${h.Y(py)}" style="stroke:var(--gold);stroke-width:2.5;stroke-dasharray:5 4" marker-end="${h.mk}"/>` + titik(h, px, py, 'P', 'var(--soft)')
+    + `<g class="bay bn">${titik(h, px, py, 'P′')}</g><g class="bay tk" aria-label="Penanda tebakan. Geser dengan tombol panah."><circle class="sorot" cx="${h.X(px)}" cy="${h.Y(py)}" r="14" style="fill:var(--gold);fill-opacity:.85" stroke="var(--ink)" stroke-width="2"/><text class="nm" x="${h.X(px)}" y="${h.Y(py) + 6}" text-anchor="middle" font-weight="800" style="fill:#1b2430">?</text></g>`; }, 'Bidang Kartesius dengan titik P dan penanda tebakan');
+  const s = $('svg', w), tk = $('.tk', w), bn = $('.bn', w), pn = $('.pn', w), di = (e, a, b) => { e.style.transform = `translate(${a * H.u}px,${-b * H.u}px)`; };
+  const taruh = () => di(tk, g[0] - px, g[1] - py);
+  seret(tk, s, H.u, () => g, (x, y) => { if (buka) return; const n = [jepit(x, BIDANG.xmin, BIDANG.xmax), jepit(y, BIDANG.ymin, BIDANG.ymax)]; if (n[0] === g[0] && n[1] === g[1]) return; g = n; taruh(); api.tebakan(...g); });
+  taruh();
+  return { tandai(n) { g = n ? [jepit(n[0], BIDANG.xmin, BIDANG.xmax), jepit(n[1], BIDANG.ymin, BIDANG.ymax)] : PARKIR; taruh(); },
+    perbarui(n, b) { v = n; const baru = b && !buka; buka = b; bn.style.display = pn.style.display = b ? '' : 'none'; tk.style.opacity = b ? .45 : 1;
+      pn.setAttribute('x2', H.X(px + v.a)); pn.setAttribute('y2', H.Y(py + v.b)); if (baru) { bn.classList.remove('jalan'); di(bn, 0, 0); void bn.getBoundingClientRect(); bn.classList.add('jalan'); } di(bn, b ? v.a : 0, b ? v.b : 0); } };
+}
+/* Papan dua titik untuk slide studi kasus: titik yang diketahui bisa digeser. */
+function papanTitik(w, geser) {
+  let H, r = null; w.innerHTML = bidang(h => { H = h; return `<line class="pn" style="stroke:var(--gold);stroke-width:2.5;stroke-dasharray:5 4" marker-end="${h.mk}"/>` + ['P', 'P′'].map((n, i) => `<g class="bay" aria-label="Titik ${n}. Geser dengan tombol panah."><circle class="kena" cx="${h.X(0)}" cy="${h.Y(0)}" r="20"/>${titik(h, 0, 0, n, i ? 'var(--acc)' : 'var(--soft)').replace('<circle', '<circle class="sorot"')}</g>`).join(''); }, 'Bidang Kartesius dengan titik yang bisa digeser');
+  const s = $('svg', w), g = $$('.bay', w), pn = $('.pn', w), pos = i => i ? [r.xx, r.yy] : [r.x, r.y]; let boleh = [false, false];
+  g.forEach((e, i) => seret(e, s, H.u, () => pos(i), (x, y) => { if (boleh[i]) geser(i, jepit(x, BIDANG.xmin, BIDANG.xmax), jepit(y, BIDANG.ymin, BIDANG.ymax)); }));
+  return { gambar(n, tampak, bisa) { r = n; boleh = bisa; g.forEach((e, i) => { const ok = r && tampak[i]; e.style.display = ok ? '' : 'none'; e.style.cursor = bisa[i] ? '' : 'default'; if (ok) { const [x, y] = pos(i); e.style.transform = `translate(${x * H.u}px,${-y * H.u}px)`; } });
+    const ada = r && tampak[0] && tampak[1] && (r.a || r.b); pn.style.display = ada ? '' : 'none'; if (ada) { pn.setAttribute('x1', H.X(r.x)); pn.setAttribute('y1', H.Y(r.y)); pn.setAttribute('x2', H.X(r.xx)); pn.setAttribute('y2', H.Y(r.yy)); } } };
+}
+/* Denah: orang digeser dari satu tempat ke tempat lain; jejaknya mendatar dulu, lalu tegak. */
+function papanDenah(w, dari, ke) {
+  const A = TEMPAT.find(t => t[0] === dari), B = TEMPAT.find(t => t[0] === ke); let H, p = [A[3], A[4]];
+  w.innerHTML = bidang(h => { H = h; return `<polyline class="jj" style="fill:none;stroke:var(--gold);stroke-width:4;stroke-linejoin:round"/>`
+    + TEMPAT.map(([k, ik, , x, y]) => `<circle cx="${h.X(x)}" cy="${h.Y(y)}" r="15" style="fill:${k === dari || k === ke ? 'var(--accw)' : 'var(--card)'};stroke:var(--acc);stroke-width:${k === dari || k === ke ? 3 : 1.5}"/><text x="${h.X(x)}" y="${h.Y(y) + 6}" text-anchor="middle" style="font-size:17px">${ik}</text><text class="nm" x="${h.X(x) + 15}" y="${h.Y(y) - 11}" font-weight="800" style="fill:var(--acc)">${k}</text>`).join('')
+    + `<g class="bay" aria-label="Orang. Geser dengan tombol panah."><circle class="sorot" cx="${h.X(0)}" cy="${h.Y(0)}" r="16" style="fill:var(--gold);fill-opacity:.9" stroke="var(--ink)" stroke-width="2"/><text x="${h.X(0)}" y="${h.Y(0) + 7}" text-anchor="middle" style="font-size:20px">🚶</text></g>`; }, 'Denah ilustrasi madrasah. ' + TEMPAT.map(t => t[2] + ' di ' + t[0] + koord(t[3], t[4])).join(', '))
+    + `<p class="cap ps" aria-live="polite"></p><p class="cap">${TEMPAT.map(([k, ik, n]) => `<span style="white-space:nowrap">${ik} <b>${k}</b> ${n}</span>`).join(' &nbsp; ')}</p>`;
+  const set = () => { $('.bay', w).style.transform = `translate(${p[0] * H.u}px,${-p[1] * H.u}px)`; $('.jj', w).setAttribute('points', `${H.X(A[3])},${H.Y(A[4])} ${H.X(p[0])},${H.Y(A[4])} ${H.X(p[0])},${H.Y(p[1])}`);
+    $('.ps', w).innerHTML = p[0] === B[3] && p[1] === B[4] ? `<b>Sampai di ${B[2]}.</b> Hitung petak pada jejak kuning.` : `Geser 🚶 dari ${A[2]} ke ${B[2]}. Posisi sekarang ${koord(...p)}.`; };
+  seret($('.bay', w), $('svg', w), H.u, () => p, (x, y) => { p = [jepit(x, BIDANG.xmin, BIDANG.xmax), jepit(y, BIDANG.ymin, BIDANG.ymax)]; set(); }); set();
+}
+
 const RENDER = {
   judul(s, el) {
-    el.innerHTML = `<p class="eb">${CONFIG.mapel} · Kelas ${CONFIG.kelas} · Fase ${CONFIG.fase}</p><h1>${s.judul}</h1><p class="lead">${s.sub || ''}</p>
-      <div class="aksi"><button class="btn" data-go="1">Mulai belajar →</button><span class="soft">Pakai tombol ← → atau geser/ketuk.</span></div><p class="soft"><b>${CONFIG.guru}</b> · ${CONFIG.sekolah}</p><p class="soft">Alokasi waktu: ${CONFIG.jp} JP x ${CONFIG.menitJP} menit = ${TOTAL_MENIT} menit. Tekan Mulai jam (atau tombol J) saat pelajaran dimulai.</p>`;
+    const teks = `<p class="eb">${CONFIG.mapel} · Kelas ${CONFIG.kelas} · Fase ${CONFIG.fase}</p><h1>${s.judul}</h1><p class="lead">${s.sub || ''}</p>
+      <div class="aksi"><button class="btn" data-go="1">Mulai belajar →</button></div><p class="soft"><b>${CONFIG.guru}</b> · ${CONFIG.sekolah}<br>${CONFIG.jp} JP x ${CONFIG.menitJP} menit. Tekan Mulai jam (atau tombol J) saat pelajaran dimulai.</p>`;
+    el.innerHTML = s.pasang ? `<div class="gk"><div class="sisi" style="justify-content:center;gap:1em">${teks}</div><div class="layar pt-gambar"></div></div>` : teks;
+    if (s.pasang) { $('.gk', el).style.gridTemplateColumns = innerWidth > 900 ? 'minmax(0,1fr) minmax(0,1.15fr)' : ''; s.pasang($('.layar', el)); }
     $('[data-go]', el).onclick = () => go(1);
   },
   materi(s, el) {
     el.innerHTML = kpl(s) + `<ol class="kol">${s.poin.map((p, i) => `<li class="kartu"><b style="color:var(--acc)">${s.penanda === 'TP' ? 'TP' + (i + 1) : '•'}</b> ${p}</li>`).join('')}</ol>`;
   },
   pemantik(s, el) {
-    el.innerHTML = kpl(s) + `<div class="gk kanan"><div style="display:grid;gap:.8em"><p class="lead">${s.soal}</p>${TIMER_HTML}
-      ${s.petunjuk.map(p => `<div class="kartu pt" hidden><b>Petunjuk:</b> ${p}</div>`).join('')}<div class="aksi"><button class="btn o" data-m>Tampilkan petunjuk</button><button class="btn o" data-u>↺ Sembunyikan</button></div></div><div style="text-align:center">${s.gambar}</div></div>`;
+    el.innerHTML = kpl(s) + `<div class="gk kanan"><div class="sisi"><p class="lead">${s.soal}</p>${TIMER_HTML}
+      ${s.petunjuk.map(p => `<div class="kartu pt" hidden><b>Petunjuk:</b> ${p}</div>`).join('')}<div class="aksi"><button class="btn o" data-m>Tampilkan petunjuk</button><button class="btn o" data-u>↺ Sembunyikan</button></div></div><div class="kartu layar">${s.gambar || ''}</div></div>`;
+    if (s.pasang) s.pasang($('.layar', el));
     timer(el, s.detik || 30); bukaBertahap(el, '.pt', $('[data-m]', el), $('[data-u]', el), 'Tampilkan petunjuk');
   },
   simulasi(s, el) {
-    const v = {}, rows = [], MAXB = 8; let sudah = false, buka = !s.tebak;
-    el.innerHTML = kpl(s) + `<p class="lead">${s.soal}</p><div class="gk"><div class="kartu" style="text-align:center"><div class="svg"></div></div><div style="display:grid;gap:.7em">
-      <div class="kartu" style="display:grid;gap:.4em">${s.slider.map(x => `<label for="sl-${x.k}"><b>${x.label}:</b> <output id="o-${x.k}">${x.val}</output></label><input type="range" id="sl-${x.k}" min="${x.min}" max="${x.max}" step="1" value="${x.val}">`).join('')}<dl class="hasil" style="display:grid;grid-template-columns:1fr auto;gap:.2em 1em;margin:.4em 0 0"></dl></div>
-      ${s.tebak ? `<form class="aksi tebak" novalidate><b>Tebakanku: P′(</b><input type="text" aria-label="Tebakan absis P aksen" autocomplete="off"><b>,</b><input type="text" aria-label="Tebakan ordinat P aksen" autocomplete="off"><b>)</b><button class="btn">Cek tebakan</button></form><div class="utb"><div class="umpan" hidden aria-live="polite"></div></div>` : ''}
-      <div class="aksi"><button class="btn" data-c>Catat ke tabel</button><button class="btn o" data-h>↺ Hapus tabel</button><button class="btn o" data-t disabled>Rumuskan temuan</button></div><p class="soft st" aria-live="polite"></p>
-      <div class="kartu tb" hidden style="overflow-x:auto"><table><thead><tr>${s.kolom.map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody></tbody></table></div><div class="umpan ok tm" hidden><b>Temuanmu:</b> ${s.temuan}</div></div></div>`;
-    const draw = () => { s.slider.forEach(x => { v[x.k] = +$('#sl-' + x.k, el).value; $('#o-' + x.k, el).textContent = tanda(v[x.k]); }); $('.svg', el).innerHTML = s.gambar(v, !buka);
+    const v = {}, rows = [], MAXB = 8; let sudah = false, buka = !s.tebak, alat = null;
+    el.innerHTML = kpl(s) + `<div class="gk"><div class="kartu layar"><div class="svg"></div>${s.cap ? `<p class="cap">${s.cap}</p>` : ''}</div><div class="sisi"><p class="lead">${s.soal}</p>
+      <div class="kartu" style="display:grid;gap:.25em">${s.slider.map(x => `<label for="sl-${x.k}"><b>${x.label}:</b> <output id="o-${x.k}">${x.val}</output></label><input type="range" id="sl-${x.k}" min="${x.min}" max="${x.max}" step="1" value="${x.val}">`).join('')}<dl class="hasil" style="display:grid;grid-template-columns:auto 1fr;gap:.1em 1em;margin:.2em 0 0"></dl></div>
+      ${s.tebak ? `<form class="aksi tebak" novalidate><b>P′(</b><input type="text" aria-label="Tebakan absis P aksen" autocomplete="off"><b>,</b><input type="text" aria-label="Tebakan ordinat P aksen" autocomplete="off"><b>)</b><button class="btn">Cek tebakan</button></form><div class="utb"><div class="umpan" hidden aria-live="polite"></div></div>` : ''}
+      <div class="aksi"><button class="btn${s.tebak ? ' o' : ''}" data-c>Catat ke tabel</button><button class="btn o" data-h>↺ Hapus tabel</button><button class="btn o" data-t disabled>Rumuskan temuan</button></div><p class="soft st" aria-live="polite" style="font-size:.85em"></p>
+      <div class="kartu tb" hidden style="padding:.3em .6em"><table><thead><tr>${s.kolom.map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody></tbody></table></div><div class="umpan ok tm" hidden><b>Temuanmu:</b> ${s.temuan}</div></div></div>`;
+    const kotak = $$('.tebak input', el), U = $('.utb .umpan', el);
+    const tutup = () => { if (s.tebak) { buka = false; U.hidden = true; kotak.forEach(t => t.value = ''); if (alat) alat.tandai(null); } };
+    const draw = () => { s.slider.forEach(x => { v[x.k] = +$('#sl-' + x.k, el).value; $('#o-' + x.k, el).textContent = tanda(v[x.k]); });
+      if (alat) alat.perbarui(v, buka); else $('.svg', el).innerHTML = s.gambar(v, !buka);
       $('.hasil', el).innerHTML = s.hasil(v).map(([a, b]) => `<dt>${a}</dt><dd style="margin:0;text-align:right;font-weight:700">${!buka && a === 'Bayangan' ? '?' : b}</dd>`).join('');
       $('[data-c]', el).disabled = !buka; };
     const log = () => { $('tbody', el).innerHTML = rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join(''); $('.tb', el).hidden = !rows.length; $('[data-t]', el).disabled = rows.length < s.minCatat;
-      $('.st', el).textContent = rows.length < s.minCatat ? `Data tercatat: ${rows.length}. Catat minimal ${s.minCatat} data berbeda untuk membuka tombol Rumuskan temuan.` : `Data tercatat: ${rows.length}. Bandingkan kolom terakhir dengan hasil di samping gambar. Apa yang kamu perhatikan?`; };
-    $$('input[type=range]', el).forEach(i => i.oninput = () => { if (s.tebak) { buka = false; $('.utb .umpan', el).hidden = true; $$('.tebak input', el).forEach(t => t.value = ''); } draw(); });
-    if (s.tebak) $('.tebak', el).onsubmit = e => { e.preventDefault(); const isi = $$('.tebak input', el).map(t => bacaAngka(t.value)), u = $('.utb .umpan', el);
-      if (isi.some(n => n === null) && $$('.tebak input', el).some(t => t.value.trim())) { umpan(u, 'info', 'Tebakan belum lengkap.', 'Isi kedua kotak dengan bilangan, atau kosongkan keduanya.'); return; }
+      $('.st', el).textContent = rows.length < s.minCatat ? `Tercatat ${rows.length} dari ${s.minCatat} percobaan.` : `Tercatat ${rows.length} percobaan. Apa pola yang kamu lihat?`; };
+    if (s.pasang) alat = s.pasang($('.svg', el), { ubah: n => { s.slider.forEach(x => { if (x.k in n) $('#sl-' + x.k, el).value = n[x.k]; }); draw(); }, tebakan: (x, y) => { kotak[0].value = tanda(x); kotak[1].value = tanda(y); } });
+    $$('input[type=range]', el).forEach(i => i.oninput = () => { tutup(); draw(); });
+    kotak.forEach(i => i.oninput = () => { const n = kotak.map(t => bacaAngka(t.value)); if (alat && n.every(x => x !== null)) alat.tandai(n); });
+    if (s.tebak) $('.tebak', el).onsubmit = e => { e.preventDefault(); const isi = kotak.map(t => bacaAngka(t.value));
+      if (isi.some(n => n === null) && kotak.some(t => t.value.trim())) { umpan(U, 'info', 'Tebakan belum lengkap.', 'Isi kedua kotak dengan bilangan, atau kosongkan keduanya.'); return; }
       buka = true; draw(); const [X, Y] = s.tebak(v);
-      if (isi[0] === null) umpan(u, 'info', 'Bandingkan dengan tebakanmu.', `Bayangannya P′${koord(X, Y)}.`);
-      else { const ok = isi[0] === X && isi[1] === Y; umpan(u, ok, ok ? 'Tebakanmu tepat.' : 'Belum tepat.', ok ? 'Coba nilai a atau b yang negatif.' : `Bayangannya P′${koord(X, Y)}. Hitung lagi petaknya dari P.`); } };
+      if (isi[0] === null) umpan(U, 'info', 'Bandingkan dengan tebakanmu.', `Bayangannya P′${koord(X, Y)}.`);
+      else { const ok = isi[0] === X && isi[1] === Y; umpan(U, ok, ok ? 'Tebakanmu tepat.' : 'Belum tepat.', ok ? 'Catat, lalu coba a atau b yang negatif.' : `Bayangannya P′${koord(X, Y)}. Hitung lagi petaknya dari P.`); } };
     $('[data-c]', el).onclick = () => { const r = s.baris(v), key = r.join('|');
-      if (rows.some(x => x.join('|') === key)) { $('.st', el).textContent = 'Data itu sudah tercatat. Geser ke ukuran lain.'; return; }
+      if (rows.some(x => x.join('|') === key)) { $('.st', el).textContent = 'Data itu sudah tercatat. Coba nilai lain.'; return; }
       if (rows.length >= MAXB) { $('.st', el).textContent = `Tabel penuh (${MAXB} data). Tekan Hapus tabel untuk mulai lagi.`; return; } rows.push(r); log(); };
     $('[data-h]', el).onclick = () => { rows.length = 0; $('.tm', el).hidden = true; log(); };
-    $('[data-t]', el).onclick = () => { $('.tm', el).hidden = false; if (!sudah) { sudah = true; poin(s.id, s.judul, true); } };
+    $('[data-t]', el).onclick = () => { $('.tm', el).hidden = false; $('.tm', el).scrollIntoView({ block: 'nearest' }); if (!sudah) { sudah = true; poin(s.id, s.judul, true); } };
     draw(); log();
   },
   flipcard(s, el) {
@@ -651,11 +790,11 @@ const RENDER = {
     tb.forEach((t, i) => { t.onclick = () => pilih(i); t.onkeydown = e => { const m = { ArrowRight: (i + 1) % tb.length, ArrowLeft: (i + tb.length - 1) % tb.length }; if (e.key in m) { e.preventDefault(); pilih(m[e.key], true); } }; });
   },
   langkah(s, el) {
-    const daftar = `<ol class="kol">${s.langkah.map((l, i) => `<li class="kartu lk" style="display:flex;gap:.8em"><b class="hrf">${i + 1}</b><div><b>${l[0]}</b><br><span class="soft">${l[1]}</span></div></li>`).join('')}</ol>
+    const daftar = `<ol class="kol">${s.langkah.map((l, i) => `<li class="kartu lk" style="display:flex;gap:.8em;padding:.5em .8em"><b class="hrf">${i + 1}</b><div><b>${l[0]}</b><br><span class="soft">${l[1]}</span></div></li>`).join('')}</ol>
       <div class="aksi"><button class="btn" data-m></button><button class="btn o" data-u>↺ Sembunyikan</button></div>`;
-    el.innerHTML = kpl(s) + `<p class="lead">${s.soal}</p>` + (s.gambar ? `<div class="gk"><div class="kartu gb" style="text-align:center"></div><div style="display:grid;gap:.6em">${daftar}</div></div>` : daftar);
+    el.innerHTML = kpl(s) + (s.gambar ? `<div class="gk"><div class="kartu layar gb"></div><div class="sisi"><p class="lead">${s.soal}</p>${daftar}</div></div>` : `<p class="lead">${s.soal}</p>${daftar}`);
     bukaBertahap(el, '.lk', $('[data-m]', el), $('[data-u]', el), 'Buka langkah berikutnya');
-    if (s.gambar) { const g = () => { $('.gb', el).innerHTML = s.gambar($$('.lk', el).filter(x => !x.hidden).length); }; ['[data-m]', '[data-u]'].forEach(q => $(q, el).addEventListener('click', g)); g(); }
+    if (s.gambar) { const g = () => { const k = $$('.lk', el).filter(x => !x.hidden).length, w = $('.gb', el); if (!k && s.coba) s.coba(w); else w.innerHTML = s.gambar(k); }; ['[data-m]', '[data-u]'].forEach(q => $(q, el).addEventListener('click', g)); g(); }
   },
   urutkan(s, el) {
     const n = s.langkah.length; let pool, pl, sudah = false;
@@ -696,8 +835,8 @@ const RENDER = {
     const LBL = { x: 'x', y: 'y', a: 'a', b: 'b', xx: 'x′', yy: 'y′' };
     const v = { ...s.awal }, rows = []; let m = 0, buka = true, r = null;
     el.innerHTML = kpl(s) + `<div role="tablist" class="chips" aria-label="Studi kasus">${MODE.map((d, i) => `<button class="chip" role="tab" data-m="${i}" aria-selected="${i === 0}">${d.n}</button>`).join('')}</div>
-      <div class="gk"><div class="kartu" style="text-align:center"><div class="svg"></div></div>
-      <div style="display:grid;gap:.7em"><div class="kartu kk"></div>
+      <div class="gk"><div class="kartu layar"><div class="svg"></div><p class="cap">Geser titiknya, atau ketik angkanya.</p></div>
+      <div class="sisi"><div class="kartu kk"></div>
         <label><input type="checkbox" data-tb> Tebak dulu (hasil disembunyikan)</label>
         <div class="aksi"><button class="btn" data-bk hidden>Buka hasil</button><button class="btn o" data-c>Catat ke tabel</button><button class="btn o" data-h>↺ Hapus tabel</button></div>
         <div class="umpan" hidden aria-live="polite"></div>
@@ -713,18 +852,10 @@ const RENDER = {
       $$('input', kk).forEach(i => i.oninput = () => hitung());
       hitung();
     };
+    const papan = papanTitik($('.svg', el), (i, x, y) => { const [p, q] = i ? ['xx', 'yy'] : ['x', 'y']; $(`[data-f=${p}]`, kk).value = tanda(x); $(`[data-f=${q}]`, kk).value = tanda(y); hitung(); });
     const gambar = () => {
-      const w = $('.svg', el);
-      if (!r) { w.innerHTML = bidang(() => '', 'Bidang Kartesius kosong'); return; }
-      const asalAda = dalam(r.x, r.y), bayAda = dalam(r.xx, r.yy);
-      if (!buka) {           // sembunyikan yang dicari
-        const tampil = MODE[m].cari === 'B' ? [[[r.x, r.y], 'P']] : MODE[m].cari === 'P' ? [[[r.xx, r.yy], 'P′']] : [[[r.x, r.y], 'P'], [[r.xx, r.yy], 'P′']];
-        const ok = tampil.filter(([[x, y]]) => dalam(x, y));
-        w.innerHTML = gambarObjek(ok.map(t => t[0]), ok.map(t => t[1])); return;
-      }
-      if (asalAda && bayAda) { w.innerHTML = geserSVG([[r.x, r.y]], r.a, r.b, ['P']); return; }
-      const ok = [[[r.x, r.y], 'P', asalAda], [[r.xx, r.yy], 'P′', bayAda]].filter(t => t[2]);
-      w.innerHTML = gambarObjek(ok.map(t => t[0]), ok.map(t => t[1]));
+      const cari = MODE[m].cari, bisa = [MODE[m].isi.includes('P'), MODE[m].isi.includes('B')];
+      papan.gambar(r, r ? [dalam(r.x, r.y) && (buka || cari !== 'P'), dalam(r.xx, r.yy) && (buka || cari !== 'B')] : [], bisa);
     };
     const tulisHasil = () => {
       const d = MODE[m], [, , p, q] = BAR[d.cari];
@@ -819,12 +950,13 @@ const RENDER = {
     $$('[data-n]', el).forEach(b => b.onclick = () => tampil(+b.dataset.n)); tampil(0);
   },
   diskusi(s, el) {
-    el.innerHTML = kpl(s) + `<div class="grid2"><div style="display:grid;gap:.7em"><p class="lead">${s.soal}</p><ol>${s.langkah.map(l => `<li>${l}</li>`).join('')}</ol><button class="btn o" data-j>Buka jawaban</button><div class="umpan ok" hidden><b>Kesimpulan:</b> ${s.jawab}</div></div>
-      <div class="kartu" style="text-align:center"><p class="eb">Waktu diskusi</p>${TIMER_HTML}</div></div>`;
+    el.innerHTML = kpl(s) + `<div class="gk kanan"><div class="sisi"><p class="lead">${s.soal}</p><ol style="margin:0;padding-left:1.4em">${s.langkah.map(l => `<li>${l}</li>`).join('')}</ol></div>
+      <div class="sisi kn"><div class="kartu aksi"><b>Waktu diskusi</b>${TIMER_HTML}</div><div class="kartu layar" style="flex:1 1 0"></div><div class="aksi"><button class="btn o" data-j>Buka jawaban</button></div><div class="umpan ok" hidden><b>Kesimpulan:</b> ${s.jawab}</div></div></div>`;
+    const w = $('.layar', el); if (s.pasang) s.pasang(w); else w.hidden = true;
     timer(el, s.durasi || 60); $('[data-j]', el).onclick = () => { $('.umpan', el).hidden = false; $('[data-j]', el).hidden = true; };
   },
   refleksi(s, el) {
-    el.innerHTML = kpl(s) + `<div class="kol">${s.tujuan.map((t, i) => `<div class="kartu" data-i="${i}"><p><b>${i + 1}.</b> ${t.t}</p><div class="rb" role="radiogroup" aria-label="Penilaian tujuan ${i + 1}" style="margin-top:.5em">${['Belum paham', 'Hampir paham', 'Sudah paham'].map((n, j) => `<button class="chip" role="radio" aria-checked="false" data-v="${j + 1}">${n}</button>`).join('')}</div></div>`).join('')}</div>
+    el.innerHTML = kpl(s) + `<div class="kol">${s.tujuan.map((t, i) => `<div class="kartu nilai" data-i="${i}"><p><b>${i + 1}.</b> ${t.t}</p><div class="rb" role="radiogroup" aria-label="Penilaian tujuan ${i + 1}" >${['Belum paham', 'Hampir paham', 'Sudah paham'].map((n, j) => `<button class="chip" role="radio" aria-checked="false" data-v="${j + 1}">${n}</button>`).join('')}</div></div>`).join('')}</div>
       <div class="kol hs" aria-live="polite"></div><details class="kartu"><summary><b>Tiket keluar:</b> ${s.tiket}</summary><p style="margin-top:.5em">${s.contoh}</p></details>`;
     const hasil = () => { const w = $('.hs', el); w.innerHTML = '';
       s.tujuan.forEach((t, i) => { const r = S.rating[i]; if (!r || r === 3) return; const d = document.createElement('div'); d.className = 'umpan'; d.innerHTML = `Tujuan ${i + 1} masih ${r === 1 ? 'belum paham' : 'hampir paham'}. `;
@@ -876,15 +1008,15 @@ function tampilJam() {
   const e = terpakai(), sisa = TOTAL_DETIK - e, ada = JAM.mulai !== null || JAM.dasar > 0, [a, b] = RENCANA[S.aktif].map(v => v - AWAL_RENCANA), w = $('#jam-sisa'), c = $('#jam-jadwal');
   w.textContent = mmss(sisa); w.classList.toggle('habis', sisa <= 0);
   $('#mk').style.left = Math.min(100, (e + AWAL_RENCANA) / TOTAL_DETIK * 100) + '%'; $('#mk').hidden = !ada;
-  let t = 'Jam belum dimulai', k = '';
-  if (ada && e < a) t = 'Lebih cepat ' + mmss(a - e) + ' dari rencana';
+  let t = '', k = ''; c.hidden = !ada;
+  if (ada && e < a) t = 'Lebih cepat ' + mmss(a - e) + '';
   else if (ada && e > b) { t = '⚠ Terlambat ' + mmss(e - b); k = ' tl'; }
-  else if (ada) { t = '✓ Sesuai jadwal · sisa slide ' + mmss(b - e); k = ' ok'; }
+  else if (ada) { t = '✓ Sisa slide ' + mmss(b - e); k = ' ok'; }
   c.textContent = t; c.className = 'cw' + k;
   if (JAM.mulai !== null) [[600, 'Sisa 10 menit.'], [300, 'Sisa 5 menit.'], [0, 'Waktu pelajaran habis.']].forEach(([m, pesan]) => { if (sisa <= m && !JAM.tanda.has(m)) { JAM.tanda.add(m); toast(pesan); say(pesan); } });
 }
-function infoSlide(i) { const s = SLIDES[i], [a, b] = RENCANA[i]; $('#jam-slide').textContent = `Slide ini: ${s.waktu || 0} mnt (menit ${a / 60} sampai ${b / 60})`; tampilJam(); }
-function infoKet() { const sel = JUMLAH_DETIK - TOTAL_DETIK; $('#jam-ket').textContent = `dari ${TOTAL_MENIT} menit (${CONFIG.jp} JP)` + (sel ? ` · ⚠ jumlah waktu slide ${JUMLAH_DETIK / 60} menit, cek Panel guru` : ''); }
+function infoSlide(i) { const s = SLIDES[i], [a, b] = RENCANA[i]; $('#jam-slide').textContent = `${s.waktu || 0} menit`; tampilJam(); }
+function infoKet() { const sel = JUMLAH_DETIK - TOTAL_DETIK; $('#jam-ket').hidden = !sel; $('#jam-ket').textContent = `dari ${TOTAL_MENIT} menit (${CONFIG.jp} JP)` + (sel ? ` · ⚠ jumlah waktu slide ${JUMLAH_DETIK / 60} menit, cek Panel guru` : ''); }
 function labelJam() { const jalan = JAM.mulai !== null; $('#b-jam').textContent = jalan ? 'Jeda jam' : (JAM.dasar > 0 ? 'Lanjut jam' : 'Mulai jam'); }
 function jamToggle() {
   if (JAM.mulai !== null) { JAM.dasar += Date.now() - JAM.mulai; JAM.mulai = null; clearInterval(JAM.id); JAM.id = null; }
@@ -907,13 +1039,13 @@ $('#b-jam').onclick = jamToggle;
 const stage = $('#stage'), ONSHOW = [];
 function renderSemua() {
   TIM.forEach(clearInterval); TIM.clear(); stage.innerHTML = ''; ONSHOW.length = 0;
-  SLIDES.forEach((s, i) => { const el = document.createElement('section'); el.className = 'slide'; el.hidden = true; el.setAttribute('aria-label', `Slide ${i + 1}: ${polos(s.judul || '')}`);
+  SLIDES.forEach((s, i) => { const el = document.createElement('section'); el.className = 'slide'; el.dataset.tipe = s.tipe; el.hidden = true; el.setAttribute('aria-label', `Slide ${i + 1}: ${polos(s.judul || '')}`);
     stage.append(el); ONSHOW[i] = (RENDER[s.tipe] || RENDER.materi)(s, el) || {}; });
 }
 function resetSemua() { Object.assign(S, { xp: 0, streak: 0, badges: [], skor: {}, rating: {}, salah: [] }); hud(); renderSemua(); go(0); }
 function go(i) {
   i = Math.max(0, Math.min(SLIDES.length - 1, i)); const els = $$('.slide', stage); els.forEach((e, j) => e.hidden = j !== i);
-  els[i].classList.remove('in'); void els[i].offsetWidth; els[i].classList.add('in'); stage.scrollTop = 0; S.aktif = i; simpanPosisi(i); if (ONSHOW[i].onShow) ONSHOW[i].onShow();
+  els[i].classList.remove('in'); void els[i].offsetWidth; els[i].classList.add('in'); stage.scrollTop = 0; S.aktif = i; simpanPosisi(i); jadwalPas(); if (ONSHOW[i].onShow) ONSHOW[i].onShow();
   $('#cnt').textContent = `${i + 1} / ${SLIDES.length}`; $('#bar').style.width = Math.min(100, RENCANA[i][1] / TOTAL_DETIK * 100) + '%'; infoSlide(i); $('#pb').setAttribute('aria-valuenow', i + 1);
   $('#b-prev').disabled = i === 0; $('#b-next').disabled = i === SLIDES.length - 1; say(`Slide ${i + 1} dari ${SLIDES.length}: ${polos(SLIDES[i].judul || '')}`);
   try { history.replaceState(null, '', '#' + (i + 1)); } catch (e) { /* pratinjau tersandbox: navigasi tetap jalan */ }
@@ -967,7 +1099,7 @@ document.addEventListener('keydown', e => {
 let tx = null;
 stage.addEventListener('touchstart', e => { tx = e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, { passive: true });
 stage.addEventListener('touchend', e => { if (!tx) return; const dx = e.changedTouches[0].clientX - tx[0], dy = e.changedTouches[0].clientY - tx[1]; tx = null;
-  if (Math.abs(dx) > 90 && Math.abs(dx) > Math.abs(dy) * 2 && !e.target.closest('input, table')) go(S.aktif + (dx < 0 ? 1 : -1)); }, { passive: true });
+  if (Math.abs(dx) > 90 && Math.abs(dx) > Math.abs(dy) * 2 && !e.target.closest('input, table, [data-geser]')) go(S.aktif + (dx < 0 ? 1 : -1)); }, { passive: true });
 
 /* ---------- LKPD cetak ---------- */
 function bidangLKPD({ nama, titik: T }) {
